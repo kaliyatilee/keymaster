@@ -1,17 +1,18 @@
 # Implementation Roadmap and Checklist
 
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 1 | Discovery and architecture proposal | ✅ Approved 2026-11-17 |
-| 2 | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | 🟡 Code complete; CI is the final check (see below) |
-| 3 | Typing engine, scoring, tests, lessons, results, history, student dashboard | ⏳ Next |
-| 4 | XP, levels, achievements, streaks, challenges, leaderboards | ⏳ |
-| 5 | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳ |
-| 6 | Admin portal | ⏳ |
-| 7 | Monetisation (AdSense, consent, plans) | ⏳ |
-| 8 | QA, accessibility, performance, deployment | ⏳ |
+| Phase | Scope                                                                                                 | Status                                              |
+| ----- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17                              |
+| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | 🟡 Code complete; CI is the final check (see below) |
+| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ⏳ Next                                             |
+| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ⏳                                                  |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                                                  |
+| 6     | Admin portal                                                                                          | ⏳                                                  |
+| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                                                  |
+| 8     | QA, accessibility, performance, deployment                                                            | ⏳                                                  |
 
 ## Phase 2 checklist
+
 - [x] Laravel 13 React starter kit, chisel installer removed, all features kept (2FA, passkeys)
 - [x] MySQL as the only supported database; tests run on MySQL
 - [x] `config/keymaster.php` (consent age, teacher domains, DB accounts, ads off)
@@ -33,6 +34,7 @@
 - [ ] Legal review of Privacy Policy and Terms (before public launch)
 
 ## Known gaps carried forward
+
 - Courses / Typing Test / Leaderboard public pages are placeholders until Phases 3–4.
 - Dashboard streak is fixed at 0 until Phase 4.
 - Inertia SSR build is not yet wired into deployment.

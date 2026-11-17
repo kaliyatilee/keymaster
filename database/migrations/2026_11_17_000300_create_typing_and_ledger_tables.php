@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -73,9 +74,14 @@ return new class extends Migration
 
         Schema::create('typing_attempt_logs', function (Blueprint $table) {
             $table->foreignId('attempt_id')->primary()->constrained('typing_attempts')->restrictOnDelete();
-            $table->mediumBinary('log_gz');
+            // BLOB here; widened to MEDIUMBLOB (16 MB) below on MySQL.
+            $table->binary('log_gz');
             $table->timestamp('created_at')->useCurrent();
         });
+
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE `typing_attempt_logs` MODIFY `log_gz` MEDIUMBLOB NOT NULL');
+        }
 
         Schema::create('attempt_moderations', function (Blueprint $table) {
             $table->id();

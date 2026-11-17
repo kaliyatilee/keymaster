@@ -16,15 +16,17 @@ MySQL 8.4 (least-privilege runtime account) · Redis (cache/queue, production) �
 ```
 
 ## Layers
-| Layer | Location | Rule |
-| --- | --- | --- |
-| Presentation | `resources/js` | Renders props; no permission or scoring decisions |
-| HTTP | `app/Http` | Validate, authorise, call one domain action, respond |
-| Domain | `app/Domain/<Area>` | Business rules: `Identity`, `Admin` today; `Typing`, `Gamification`, … later |
-| Data | `app/Models` | Eloquent models and relationships |
-| Integrations | `app/Integrations` (later) | Mail, ads, payments behind interfaces |
+
+| Layer        | Location                   | Rule                                                                         |
+| ------------ | -------------------------- | ---------------------------------------------------------------------------- |
+| Presentation | `resources/js`             | Renders props; no permission or scoring decisions                            |
+| HTTP         | `app/Http`                 | Validate, authorise, call one domain action, respond                         |
+| Domain       | `app/Domain/<Area>`        | Business rules: `Identity`, `Admin` today; `Typing`, `Gamification`, … later |
+| Data         | `app/Models`               | Eloquent models and relationships                                            |
+| Integrations | `app/Integrations` (later) | Mail, ads, payments behind interfaces                                        |
 
 ## Folder structure (current)
+
 ```
 app/
   Actions/Fortify/          Fortify hooks (delegate to domain actions)
@@ -46,12 +48,13 @@ resources/js/
 ```
 
 ## Key decisions
-| Decision | Reason |
-| --- | --- |
-| Laravel React starter kit as the base | Fortify auth, 2FA, passkeys, Inertia, Tailwind and shadcn/ui components already integrated and tested |
-| Models in `app/Models`, domain logic in `app/Domain` | Keeps Laravel conventions (factories, discovery) while business rules stay out of controllers. Deviation from the proposal, which put models inside domains |
-| In-house RBAC (4 tables) instead of spatie/laravel-permission | Small role set; avoids a dependency; permission checks easy to audit |
-| PHPUnit instead of Pest | The starter kit ships PHPUnit; avoids a second test runner |
-| Navigation built on the server | The client never decides what a role may see |
-| MySQL grants as the RLS replacement | Database-level guarantee that ledgers cannot be rewritten |
-| Placeholder pages for later phases | Navigation works end to end and says honestly which phase delivers each feature |
+
+| Decision                                                      | Reason                                                                                                                                                      |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Laravel React starter kit as the base                         | Fortify auth, 2FA, passkeys, Inertia, Tailwind and shadcn/ui components already integrated and tested                                                       |
+| Models in `app/Models`, domain logic in `app/Domain`          | Keeps Laravel conventions (factories, discovery) while business rules stay out of controllers. Deviation from the proposal, which put models inside domains |
+| In-house RBAC (4 tables) instead of spatie/laravel-permission | Small role set; avoids a dependency; permission checks easy to audit                                                                                        |
+| PHPUnit instead of Pest                                       | The starter kit ships PHPUnit; avoids a second test runner                                                                                                  |
+| Navigation built on the server                                | The client never decides what a role may see                                                                                                                |
+| MySQL grants as the RLS replacement                           | Database-level guarantee that ledgers cannot be rewritten                                                                                                   |
+| Placeholder pages for later phases                            | Navigation works end to end and says honestly which phase delivers each feature                                                                             |

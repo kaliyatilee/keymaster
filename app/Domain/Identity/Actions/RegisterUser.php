@@ -63,7 +63,7 @@ class RegisterUser
             $this->assignRole->handle($user, RoleName::Student);
 
             if ($needsConsent) {
-                $this->requestConsent->handle($user, (string) $data['guardian_email']);
+                $this->requestConsent->handle($user, (string) ($data['guardian_email'] ?? ''));
             }
 
             return $user;

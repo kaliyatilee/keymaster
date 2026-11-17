@@ -38,10 +38,10 @@ class DatabaseGrantsCommand extends Command
             return self::FAILURE;
         }
 
-        $tables = collect(DB::select(
+        $tables = array_values(collect(DB::select(
             'SELECT TABLE_NAME AS name FROM information_schema.TABLES WHERE TABLE_SCHEMA = ? AND TABLE_TYPE = ?',
             [$database, 'BASE TABLE'],
-        ))->pluck('name')->map(fn ($name) => (string) $name)->all();
+        ))->pluck('name')->map(fn ($name) => (string) $name)->all());
 
         $statements = $planner->plan(
             database: $database,
@@ -62,8 +62,12 @@ class DatabaseGrantsCommand extends Command
             return self::SUCCESS;
         }
 
+        // Account-management statements are run directly on PDO: they cannot
+        // be prepared, and every identifier was validated by the planner.
+        $pdo = DB::connection()->getPdo();
+
         foreach ($statements as $sql) {
-            DB::unprepared($sql);
+            $pdo->exec($sql);
         }
 
         $this->components->info(sprintf(
