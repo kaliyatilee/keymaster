@@ -24,6 +24,17 @@ class Profile extends Model
 
     public $incrementing = false;
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'avatar_path' => null,
+        'bio' => null,
+        'country' => null,
+        'is_public' => false,
+        'show_on_leaderboards' => true,
+        'keyboard_layout' => 'qwerty-us',
+        'daily_goal_minutes' => 10,
+    ];
+
     protected function casts(): array
     {
         return [

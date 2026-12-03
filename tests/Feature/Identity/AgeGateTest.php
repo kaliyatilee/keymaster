@@ -13,7 +13,8 @@ class AgeGateTest extends TestCase
         $gate = new AgeGate;
         $on = Carbon::parse('2026-11-17');
 
-        $this->assertSame(12, $gate->ageOn(Carbon::parse('2014-11-18'), $on));
+        // Turns 12 tomorrow.
+        $this->assertSame(11, $gate->ageOn(Carbon::parse('2014-11-18'), $on));
         $this->assertSame(13, $gate->ageOn(Carbon::parse('2013-11-17'), $on));
         $this->assertSame(13, $gate->ageOn(Carbon::parse('2012-11-18'), $on));
     }

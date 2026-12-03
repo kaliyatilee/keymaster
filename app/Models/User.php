@@ -55,6 +55,29 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, SoftDeletes, TwoFactorAuthenticatable;
 
+    /**
+     * Defaults for columns that are nullable or have database defaults, so a
+     * freshly created model (not re-read from the database) has every
+     * attribute. Required by Model::shouldBeStrict().
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'email_verified_at' => null,
+        'date_of_birth' => null,
+        'account_type' => 'self',
+        'status' => 'active',
+        'timezone' => 'UTC',
+        'timezone_changed_at' => null,
+        'teacher_requested_at' => null,
+        'last_login_at' => null,
+        'remember_token' => null,
+        'two_factor_secret' => null,
+        'two_factor_recovery_codes' => null,
+        'two_factor_confirmed_at' => null,
+        'deleted_at' => null,
+    ];
+
     /** @var array<string, bool>|null */
     private ?array $permissionCache = null;
 

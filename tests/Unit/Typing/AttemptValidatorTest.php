@@ -10,7 +10,9 @@ use PHPUnit\Framework\TestCase;
 
 class AttemptValidatorTest extends TestCase
 {
-    private const TEXT = 'the quick brown fox jumps over the lazy dog and keeps running far away ';
+    /** Long enough that even a 10 ms-per-key script runs past one second. */
+    private const TEXT = 'the quick brown fox jumps over the lazy dog and keeps running far away '
+        .'then it rests under a tall green tree while the sun slowly sets in the west ';
 
     /**
      * @param  list<int>  $gaps  repeated in order

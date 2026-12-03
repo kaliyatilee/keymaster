@@ -24,6 +24,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Hidden(['token_hash'])]
 class ParentalConsent extends Model
 {
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'status' => 'pending',
+        'responded_at' => null,
+        'responder_ip' => null,
+    ];
+
     protected function casts(): array
     {
         return [

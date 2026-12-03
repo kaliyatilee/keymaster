@@ -34,6 +34,14 @@ class TypingSession extends Model
 
     public $timestamps = false;
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'context_id' => null,
+        'mode' => null,
+        'content_id' => null,
+        'consumed_at' => null,
+    ];
+
     /** Millisecond precision: timing matters for validation. */
     protected $dateFormat = 'Y-m-d H:i:s.v';
 

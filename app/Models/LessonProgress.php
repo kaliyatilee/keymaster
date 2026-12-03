@@ -23,6 +23,16 @@ class LessonProgress extends Model
 {
     protected $table = 'lesson_progress';
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'status' => 'not_started',
+        'best_net_wpm' => null,
+        'best_accuracy' => null,
+        'attempts_count' => 0,
+        'first_passed_at' => null,
+        'last_attempt_at' => null,
+    ];
+
     protected $guarded = ['*'];
 
     protected function casts(): array

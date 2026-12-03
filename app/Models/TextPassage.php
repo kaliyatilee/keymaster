@@ -19,4 +19,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $status
  */
 #[Fillable(['source', 'owner_id', 'title', 'language', 'body', 'char_count', 'checksum', 'status'])]
-class TextPassage extends Model {}
+class TextPassage extends Model
+{
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'owner_id' => null,
+        'title' => null,
+        'language' => 'en',
+        'status' => 'active',
+    ];
+}

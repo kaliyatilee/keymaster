@@ -26,6 +26,18 @@ class UserStatistic extends Model
 
     public $incrementing = false;
 
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'xp_total' => 0,
+        'level_id' => null,
+        'best_net_wpm' => '0.00',
+        'attempts_count' => 0,
+        'sum_net_wpm' => '0.00',
+        'sum_accuracy' => '0.00',
+        'total_practice_ms' => 0,
+        'lessons_completed' => 0,
+    ];
+
     /** Nothing is mass-assignable: totals change only through domain code. */
     protected $guarded = ['*'];
 
