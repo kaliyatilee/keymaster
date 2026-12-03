@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property bool $completed
  * @property string $validation_status
  * @property list<string>|null $validation_flags
+ * @property array<string, int>|null $missed_keys
  * @property CarbonInterface $created_at
  * @property-read TypingSession $session
  */
@@ -52,6 +53,7 @@ class TypingAttempt extends Model
             'created_at' => 'datetime',
             'completed' => 'boolean',
             'validation_flags' => 'array',
+            'missed_keys' => 'array',
             'elapsed_ms' => 'integer',
             'chars_typed' => 'integer',
             'chars_correct' => 'integer',

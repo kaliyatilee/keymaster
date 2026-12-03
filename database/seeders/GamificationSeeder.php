@@ -41,8 +41,7 @@ class GamificationSeeder extends Seeder
         ['seven_day_streak', 'Seven-Day Streak', 'Meet your daily goal seven days in a row.', 'flame', ['type' => 'streak_reached', 'days' => 7], 50, true],
         ['first_challenge', 'Challenger', 'Qualify in your first challenge.', 'swords', ['type' => 'challenges_qualified', 'count' => 1], 15, true],
         ['hundred_lessons', '100 Lessons Completed', 'Complete 100 lessons (repeats count).', 'trophy', ['type' => 'lesson_completions', 'count' => 100], 200, true],
-        // Activated when class competitions arrive (Phase 5).
-        ['competition_winner', 'Competition Winner', 'Win a class competition.', 'crown', ['type' => 'competition_rank', 'rank' => 1, 'min_participants' => 3], 100, false],
+        ['competition_winner', 'Competition Winner', 'Win a class competition.', 'crown', ['type' => 'competition_rank', 'rank' => 1, 'min_participants' => 3], 100, true],
     ];
 
     public function run(): void
@@ -74,6 +73,7 @@ class GamificationSeeder extends Seeder
             ['global_monthly', 'This month', 'global', 'monthly'],
             ['global_all_time', 'All time', 'global', 'all_time'],
             ['challenge', 'Challenge', 'challenge', 'none'],
+            ['class_weekly', 'Class this week', 'class', 'weekly'],
         ];
 
         foreach ($boards as $order => [$key, $title, $scope, $period]) {
@@ -85,7 +85,11 @@ class GamificationSeeder extends Seeder
                 'min_accuracy' => 90,
                 // Only standardised, timed attempts are ranked: practice and
                 // lesson texts differ in difficulty, so they are not comparable.
-                'eligible_contexts' => $scope === 'challenge' ? ['challenge'] : ['test', 'challenge'],
+                'eligible_contexts' => match ($scope) {
+                    'challenge' => ['challenge'],
+                    'class' => ['test', 'challenge', 'competition'],
+                    default => ['test', 'challenge'],
+                },
                 'is_active' => true,
                 'sort_order' => $order + 1,
             ]);

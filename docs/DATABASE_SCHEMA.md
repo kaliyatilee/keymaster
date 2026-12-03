@@ -58,8 +58,21 @@ Framework tables: `sessions`, `password_reset_tokens`, `cache`, `cache_locks`, `
 | `leaderboards`        | `key`, `title`, `scope`, `period`, `metric`, `min_accuracy`, `eligible_contexts` JSON                                                                           |                                                                                              |
 | `leaderboard_entries` | `leaderboard_id`, `scope_id`, `period_key`, `user_id`, `score`, `accuracy`, `achieved_at` (ms), `typing_attempt_id`                                             | unique per user per board/period; ranking index (score DESC, accuracy DESC, achieved_at ASC) |
 
+### Classroom (Phase 5)
+
+| Table                      | Key columns                                                                                                                                                                           | Constraints                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `users` (added)            | `password_change_required`, `school_id`                                                                                                                                               | FK `schools` (null on delete)                              |
+| `typing_attempts` (added)  | `missed_keys` JSON                                                                                                                                                                    | written once on insert                                     |
+| `classes`                  | `teacher_id`, `school_id`, `name`, `grade_level`, `join_code` char(8), `join_enabled`, `join_code_expires_at`, `timezone`, `archived_at`, soft deletes                                | unique `join_code`                                         |
+| `class_members`            | `class_id`, `user_id`, `role` (student, co_teacher), `status` (active, removed), `joined_at`, `removed_at`                                                                            | unique (`class_id`, `user_id`)                             |
+| `announcements`            | `class_id`, `author_id`, `body`                                                                                                                                                       |                                                            |
+| `assignments`              | `class_id`, `created_by`, `title`, `lesson_id` or `text_passage_id`, `time_limit_seconds`, `target_wpm`, `min_accuracy`, `max_attempts`, `opens_at`, `due_at`, `allow_late`, `status` | CHECK content present, `due_at > opens_at`, accuracy 0–100 |
+| `assignment_submissions`   | `assignment_id`, `user_id`, `best_typing_attempt_id`, `attempts_count`, `best_net_wpm`, `best_accuracy`, `status` (attempted, met_target, late), `met_target_at`                      | unique (`assignment_id`, `user_id`)                        |
+| `competitions`             | `class_id`, `title`, `format` (best_in_window), `text_passage_id`, `duration_seconds`, `min_accuracy`, `starts_at`, `ends_at`, `status` (scheduled, finished, cancelled)              | CHECK window                                               |
+| `competition_participants` | `competition_id`, `user_id`, `best_typing_attempt_id`, `score`, `accuracy`, `achieved_at` (ms), `attempts_count`, `final_rank`                                                        | unique (`competition_id`, `user_id`)                       |
+
 ## Planned
 
-Phase 5: `classes`, `class_members`, `assignments`, `assignment_submissions`, `competitions`, `competition_participants`, `announcements`.
-Phase 5–7: `notification_preferences` (+ Laravel `notifications`), `plans`, `subscriptions`, `ad_placements`.
+Phase 6–7: `notification_preferences` (+ Laravel `notifications`), `plans`, `subscriptions`, `ad_placements`.
 Full column lists are in the Phase 1 proposal.

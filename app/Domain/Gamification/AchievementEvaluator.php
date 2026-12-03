@@ -107,7 +107,20 @@ class AchievementEvaluator
                 ->distinct()
                 ->count('challenge_id') >= (int) ($criteria['count'] ?? 1),
 
-            // Competitions arrive in Phase 5.
+            // Finished class competitions only, and only when enough
+            // students took part for the placing to mean something.
+            'competition_rank' => DB::table('competition_participants as cp')
+                ->join('competitions as c', 'c.id', '=', 'cp.competition_id')
+                ->where('cp.user_id', $user->id)
+                ->where('c.status', 'finished')
+                ->whereNotNull('cp.final_rank')
+                ->where('cp.final_rank', '<=', (int) ($criteria['rank'] ?? 1))
+                ->whereRaw(
+                    '(select count(*) from competition_participants cp2 where cp2.competition_id = cp.competition_id and cp2.final_rank is not null) >= ?',
+                    [(int) ($criteria['min_participants'] ?? 1)],
+                )
+                ->exists(),
+
             default => false,
         };
     }

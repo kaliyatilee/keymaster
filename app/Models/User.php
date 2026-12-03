@@ -36,6 +36,8 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $timezone
  * @property CarbonInterface|null $timezone_changed_at
  * @property CarbonInterface|null $teacher_requested_at
+ * @property bool $password_change_required
+ * @property int|null $school_id
  * @property CarbonInterface|null $last_login_at
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
@@ -70,6 +72,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         'timezone' => 'UTC',
         'timezone_changed_at' => null,
         'teacher_requested_at' => null,
+        'password_change_required' => false,
+        'school_id' => null,
         'last_login_at' => null,
         'remember_token' => null,
         'two_factor_secret' => null,
@@ -94,6 +98,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'status' => AccountStatus::class,
             'timezone_changed_at' => 'datetime',
             'teacher_requested_at' => 'datetime',
+            'password_change_required' => 'boolean',
             'last_login_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
         ];
@@ -115,6 +120,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function parentalConsents(): HasMany
     {
         return $this->hasMany(ParentalConsent::class);
+    }
+
+    /** @return HasMany<ClassMember, $this> */
+    public function classMemberships(): HasMany
+    {
+        return $this->hasMany(ClassMember::class);
     }
 
     /** @return BelongsToMany<Role, $this> */

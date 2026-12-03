@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\ForcedPasswordController;
 use App\Http\Controllers\Auth\ParentalConsentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Gamification\LeaderboardController;
@@ -60,6 +61,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+});
+
+// One-time passwords from a teacher must be replaced at first sign-in.
+Route::middleware('auth')->group(function () {
+    Route::get('account/password', [ForcedPasswordController::class, 'show'])->name('password.change');
+    Route::put('account/password', [ForcedPasswordController::class, 'update'])
+        ->middleware('throttle:10,1')
+        ->name('password.change.update');
 });
 
 require __DIR__.'/settings.php';

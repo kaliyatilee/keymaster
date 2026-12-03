@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Challenges\ChallengeScheduler;
+use App\Domain\Classrooms\Actions\FinishCompetitions;
 use App\Models\TypingAttemptLog;
 use App\Models\TypingSession;
 use Illuminate\Foundation\Inspiring;
@@ -28,4 +29,10 @@ Schedule::call(function () {
 Schedule::call(fn () => app(ChallengeScheduler::class)->ensureCurrent())
     ->hourly()
     ->name('challenges:ensure-current')
+    ->withoutOverlapping();
+
+// Close class competitions after their window and store final ranks.
+Schedule::call(fn () => app(FinishCompetitions::class)->due())
+    ->everyFiveMinutes()
+    ->name('competitions:finish-due')
     ->withoutOverlapping();

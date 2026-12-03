@@ -56,6 +56,6 @@ class AchievementsTest extends TypingTestCase
             ->assertInertia(fn ($page) => $page
                 ->component('achievements/index')
                 ->where('unlockedCount', 0)
-                ->has('achievements', 12)); // competition_winner is inactive until Phase 5
+                ->has('achievements', 13));
     }
 }

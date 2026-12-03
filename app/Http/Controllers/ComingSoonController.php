@@ -14,12 +14,6 @@ class ComingSoonController extends Controller
 {
     /** @var array<string, array{title: string, phase: int, description: string}> */
     private const FEATURES = [
-        'student-classes' => ['title' => 'My Classes', 'phase' => 5, 'description' => 'Join a class with a code from your teacher and see your assignments and class leaderboard.'],
-        'teacher-classes' => ['title' => 'My Classes', 'phase' => 5, 'description' => 'Create classes, share join codes and manage enrolled students.'],
-        'teacher-students' => ['title' => 'Students', 'phase' => 5, 'description' => 'Progress, trends and weakest keys for each student in your classes.'],
-        'assignments' => ['title' => 'Assignments', 'phase' => 5, 'description' => 'Assign lessons or custom texts with target WPM, minimum accuracy and deadlines.'],
-        'competitions' => ['title' => 'Competitions', 'phase' => 5, 'description' => 'Run best-score competitions and live races for your classes.'],
-        'reports' => ['title' => 'Reports', 'phase' => 5, 'description' => 'Download class results as CSV or PDF.'],
         'admin-courses' => ['title' => 'Courses', 'phase' => 6, 'description' => 'Create, order and publish courses.'],
         'admin-lessons' => ['title' => 'Lessons', 'phase' => 6, 'description' => 'Edit lessons and publish new versions of their text.'],
         'admin-classes' => ['title' => 'Classes', 'phase' => 6, 'description' => 'Oversee all classes and schools.'],

@@ -84,12 +84,29 @@ Status key: ✅ built · 🟡 partial · ⏳ planned (phase)
 
 ## H. Leaderboards
 
-| Requirement                                                              | Status     |
-| ------------------------------------------------------------------------ | ---------- |
-| Daily, weekly, monthly, global and challenge boards                      | ✅         |
-| Class leaderboard                                                        | ⏳ Phase 5 |
-| Validated attempts only; pagination; no private data; defined tie-breaks | ✅         |
+| Requirement                                                              | Status |
+| ------------------------------------------------------------------------ | ------ |
+| Daily, weekly, monthly, global and challenge boards                      | ✅     |
+| Class leaderboard                                                        | ✅     |
+| Validated attempts only; pagination; no private data; defined tie-breaks | ✅     |
 
-## I–M. Profiles, classrooms, notifications, admin portal, monetisation
+## J. Classrooms
 
-Planned for Phases 5–7.
+| Requirement                                                                                          | Status                            |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Create, edit, archive classes; join codes (regenerate, disable, expiry)                              | ✅                                |
+| Students join with a code; removal; leaving                                                          | ✅                                |
+| School-managed accounts with login cards and forced password change                                  | ✅                                |
+| Announcements                                                                                        | ✅                                |
+| Assignments: lesson or text, target WPM, minimum accuracy, time limit, attempts, due date, late work | ✅                                |
+| Submission tracking (best attempt, target met, late)                                                 | ✅                                |
+| Class analytics, improvement, needs-practice flags, weakest keys                                     | ✅                                |
+| CSV reports                                                                                          | ✅                                |
+| PDF reports                                                                                          | ⏳ deferred                       |
+| Class competitions (best score in a window) and winner achievement                                   | ✅                                |
+| Live real-time races (WebSockets)                                                                    | ⏳ deferred                       |
+| Co-teacher invitations UI                                                                            | ⏳ (policies support co-teachers) |
+
+## I, K–M. Profiles, notifications, admin portal, monetisation
+
+Planned for Phases 6–7.

@@ -8,6 +8,7 @@ use App\Models\Leaderboard;
 use App\Models\LeaderboardEntry;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Keeps each user's best eligible result per board and period.
@@ -42,10 +43,16 @@ class LeaderboardWriter
                 continue;
             }
 
-            $scopeId = $board->scope === 'challenge' ? (int) $attempt->context_id : 0;
             $periodKey = PeriodKey::for($board->period, $attempt->ended_at);
+            $scopeIds = match ($board->scope) {
+                'challenge' => [(int) $attempt->context_id],
+                'class' => $this->activeClassIds($attempt->user_id),
+                default => [0],
+            };
 
-            $this->upsertBest($board, $scopeId, $periodKey, $attempt->user_id, $result->netWpm, $result->accuracy, $attempt->id, $attempt->ended_at);
+            foreach ($scopeIds as $scopeId) {
+                $this->upsertBest($board, $scopeId, $periodKey, $attempt->user_id, $result->netWpm, $result->accuracy, $attempt->id, $attempt->ended_at);
+            }
 
             if ($board->key === 'global_weekly') {
                 $rank = $this->query->rankOf($board, 0, $periodKey, $attempt->user_id);
@@ -111,6 +118,25 @@ class LeaderboardWriter
 
             $this->upsertBest($board, $scopeId, $periodKey, $userId, $score, $accuracy, $attemptId, $achievedAt, false);
         }
+    }
+
+    /**
+     * Class boards: one entry per class the student is an active member of.
+     *
+     * @return list<int>
+     */
+    private function activeClassIds(int $userId): array
+    {
+        return array_values(DB::table('class_members')
+            ->join('classes', 'classes.id', '=', 'class_members.class_id')
+            ->where('class_members.user_id', $userId)
+            ->where('class_members.role', 'student')
+            ->where('class_members.status', 'active')
+            ->whereNull('classes.archived_at')
+            ->whereNull('classes.deleted_at')
+            ->pluck('classes.id')
+            ->map(fn ($id): int => (int) $id)
+            ->all());
     }
 
     /**

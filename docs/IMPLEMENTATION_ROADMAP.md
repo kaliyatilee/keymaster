@@ -6,7 +6,7 @@
 | 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete            |
 | 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
-| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                     |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | 🔄 In CI               |
 | 6     | Admin portal                                                                                          | ⏳                     |
 | 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
 | 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
@@ -63,9 +63,28 @@
 - [x] Tests for XP idempotency and caps, levels, streaks (incl. timezones), achievements, challenges and ranking
 - [x] CI green on GitHub (176 PHP tests)
 
+## Phase 5 checklist
+
+- [x] Classes with 8-character join codes (no look-alike letters), regenerate, disable, expiry, archive
+- [x] Policies: teachers manage only classes they own or co-teach; only active members open a class, its assignments and competitions
+- [x] Joining by code (rate-limited 10/hour); students removed by the teacher cannot rejoin by code; leaving
+- [x] School-managed student accounts: generated usernames, one-time passwords on printable login cards (shown once), school-consent confirmation, forced password change, teacher password reset; hidden from public boards
+- [x] Announcements
+- [x] Assignments from a lesson, a saved text or the teacher's own text; target WPM, minimum accuracy, time limit, attempt limit, open/due dates, late work; draft/published/closed
+- [x] Best submission per student; target met / late; teacher submission table
+- [x] Class analytics: averages, median, improvement (last 5 vs first 5), activity, lessons, assignment completion, needs-practice flags; student detail with speed history and weakest keys
+- [x] CSV reports (class progress, assignment results) with spreadsheet-formula protection
+- [x] Class competitions ("best score in a time window"): identical passage and timed rules, ranking with ties by accuracy then time, automatic finishing, Competition Winner achievement (3+ ranked students)
+- [x] Weekly class leaderboard (members only)
+- [x] Teacher dashboard with real data; student My Classes pages
+- [x] Feature tests for access control, joining, managed accounts, assignments, competitions, analytics, CSV and the class board
+- [ ] CI green on GitHub
+- [ ] Live real-time races (Laravel Reverb WebSockets) — needs a WebSocket server; deferred
+- [ ] PDF reports — deferred (CSV covers the data)
+- [ ] Co-teacher invitations UI (the data model and policies already support co-teachers)
+
 ## Known gaps carried forward
 
-- Class leaderboards and the Competition Winner achievement arrive with classrooms in Phase 5.
 - Flagged attempts earn nothing until the admin moderation queue (Phase 6) can uphold them.
 - Notifications for unlocks and level-ups arrive with the notification centre (Module K).
 - "Individual keys" and "finger placement" are taught inside lessons, not yet separate free-practice modes.

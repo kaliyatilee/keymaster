@@ -86,6 +86,7 @@ class SubmitTypingAttempt
                 'completed' => $result->completed,
                 'validation_status' => $verdict->status,
                 'validation_flags' => $verdict->flags === [] ? null : $verdict->flags,
+                'missed_keys' => $result->missedKeys === [] ? null : $result->missedKeys,
             ])->save();
 
             $log = new TypingAttemptLog;

@@ -1,5 +1,22 @@
 # Changelog
 
+## [Phase 5 – Classroom] 2026-12-03
+
+### Added
+
+- Classes with join codes, archiving and announcements; student My Classes with join form.
+- School-managed student accounts with printable one-time login cards, forced password change at first sign-in and teacher password resets.
+- Assignments (lesson, saved text or teacher text) with target WPM, minimum accuracy, time and attempt limits, due dates and late work; best submission tracking.
+- Class analytics, needs-practice flags, student detail (speed history, weakest keys) and CSV reports.
+- Class competitions (best score in a window) with automatic finishing, final ranks and the Competition Winner achievement.
+- Weekly class leaderboard.
+- `typing_attempts.missed_keys` (per-attempt missed keys) for weakest-key reports.
+
+### Changed
+
+- Teacher dashboard shows live class data; "coming soon" pages for classroom features removed.
+- The Competition Winner achievement is active (needs at least 3 ranked students).
+
 ## [Phase 4 – Gamification] 2026-12-03
 
 ### Added

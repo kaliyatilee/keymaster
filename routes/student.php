@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ComingSoonController;
+use App\Http\Controllers\Classroom\StudentClassController;
 use App\Http\Controllers\Gamification\AchievementController;
 use App\Http\Controllers\Gamification\ChallengeController;
 use App\Http\Controllers\Typing\AttemptHistoryController;
@@ -15,8 +15,9 @@ use Illuminate\Support\Facades\Route;
 | Student area
 |--------------------------------------------------------------------------
 |
-| Features scheduled for later phases render an honest "coming soon" page
-| so navigation works end to end without pretending the feature exists.
+| Practice, lessons, history, challenges and achievements, then classes.
+| Class pages check the policy: only members (and the class's teachers)
+| can open a class, its assignments or its competitions.
 |
 */
 
@@ -46,6 +47,15 @@ Route::middleware(['auth', 'verified', 'can:practice.use'])->group(function () {
     Route::get('challenges', [ChallengeController::class, 'index'])->name('challenges');
     Route::get('challenges/{challenge}', [ChallengeController::class, 'show'])->name('challenges.show');
     Route::get('achievements', [AchievementController::class, 'index'])->name('achievements');
-    Route::get('classes', ComingSoonController::class)
-        ->defaults('feature', 'student-classes')->name('classes');
+});
+
+Route::middleware(['auth', 'verified', 'can:classes.join'])->group(function () {
+    Route::get('classes', [StudentClassController::class, 'index'])->name('classes');
+    Route::post('classes/join', [StudentClassController::class, 'join'])
+        ->middleware('throttle:10,60')
+        ->name('classes.join');
+    Route::get('classes/{classroom}', [StudentClassController::class, 'show'])->name('classes.show');
+    Route::delete('classes/{classroom}/membership', [StudentClassController::class, 'leave'])->name('classes.leave');
+    Route::get('assignments/{assignment}', [StudentClassController::class, 'assignment'])->name('assignments.show');
+    Route::get('competitions/{competition}', [StudentClassController::class, 'competition'])->name('competitions.show');
 });

@@ -6,9 +6,12 @@ use App\Domain\Content\PracticeTextGenerator;
 use App\Domain\Content\TextNormaliser;
 use App\Domain\Typing\Replay\TypingRules;
 use App\Domain\Typing\TypingTestTextBuilder;
+use App\Models\Assignment;
 use App\Models\Challenge;
+use App\Models\Competition;
 use App\Models\Lesson;
 use App\Models\TextPassage;
+use App\Models\TypingAttempt;
 use App\Models\TypingSession;
 use App\Models\User;
 use InvalidArgumentException;
@@ -95,6 +98,90 @@ class StartTypingSession
             contentId: $passage->id,
             body: $passage->body,
             rules: $challenge->typingRules(),
+        );
+    }
+
+    /**
+     * Assignment text and rules come from the assignment. Membership, the
+     * open/due window and the attempt limit are checked here so that a
+     * session can never be issued for an assignment the student can't do.
+     */
+    public function forAssignment(User $user, Assignment $assignment): TypingSession
+    {
+        $now = now();
+
+        if (! $assignment->classroom->hasStudent($user)) {
+            throw new InvalidArgumentException('You are not in this class.');
+        }
+
+        if (! $assignment->isOpenFor($now)) {
+            throw new InvalidArgumentException('This assignment is not open.');
+        }
+
+        if ($assignment->max_attempts !== null) {
+            $used = TypingAttempt::query()
+                ->where('user_id', $user->id)
+                ->where('context_type', 'assignment')
+                ->where('context_id', $assignment->id)
+                ->count();
+
+            if ($used >= $assignment->max_attempts) {
+                throw new InvalidArgumentException('You have used all your attempts for this assignment.');
+            }
+        }
+
+        if ($assignment->lesson_id !== null) {
+            $lesson = $assignment->lesson()->firstOrFail();
+            $content = $lesson->currentContent()->firstOrFail();
+            $mode = $lesson->practice_mode;
+            $contentType = 'lesson_content';
+            $contentId = $content->id;
+            $body = $content->body;
+        } else {
+            $passage = $assignment->passage()->firstOrFail();
+            $mode = 'assignment';
+            $contentType = 'text_passage';
+            $contentId = $passage->id;
+            $body = $passage->body;
+        }
+
+        return $this->create(
+            user: $user,
+            contextType: 'assignment',
+            contextId: $assignment->id,
+            mode: $mode,
+            contentType: $contentType,
+            contentId: $contentId,
+            body: $body,
+            rules: $assignment->typingRules(),
+        );
+    }
+
+    /**
+     * Every competitor types the same passage under the same timed rules,
+     * and only while the competition window is open.
+     */
+    public function forCompetition(User $user, Competition $competition): TypingSession
+    {
+        if (! $competition->classroom->hasStudent($user)) {
+            throw new InvalidArgumentException('You are not in this class.');
+        }
+
+        if (! $competition->isLive()) {
+            throw new InvalidArgumentException('This competition is not running.');
+        }
+
+        $passage = $competition->passage()->firstOrFail();
+
+        return $this->create(
+            user: $user,
+            contextType: 'competition',
+            contextId: $competition->id,
+            mode: 'competition',
+            contentType: 'text_passage',
+            contentId: $passage->id,
+            body: $passage->body,
+            rules: $competition->typingRules(),
         );
     }
 
