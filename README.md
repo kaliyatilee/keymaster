@@ -35,6 +35,15 @@ npm install
 composer dev                        # server, queue, logs and Vite together
 ```
 
+After pulling new code, update an existing database with:
+
+```bash
+composer install && npm install
+php artisan migrate
+php artisan db:seed --class=ReferenceDataSeeder   # roles, levels, courses, achievements, leaderboards (safe to re-run)
+npm run build                                       # or composer dev
+```
+
 Demo accounts (local only, password `password`):
 
 | Role                            | Login                                |

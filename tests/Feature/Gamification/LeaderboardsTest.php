@@ -132,4 +132,14 @@ class LeaderboardsTest extends TypingTestCase
 
         $this->get('/')->assertInertia(fn ($page) => $page->has('topTypists', 1));
     }
+
+    public function test_the_page_shows_an_empty_board_instead_of_404_when_boards_are_not_seeded()
+    {
+        DB::table('leaderboard_entries')->delete();
+        Leaderboard::query()->delete();
+
+        $this->get(route('pages.leaderboard'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('leaderboard/index')->has('board.rows', 0));
+    }
 }
