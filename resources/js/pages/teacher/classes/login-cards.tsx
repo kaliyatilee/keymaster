@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
-import { Printer, TriangleAlert } from 'lucide-react';
+import { Download, Printer, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { cardsCsv, downloadText } from '@/features/classrooms/import/parse';
 import type { ClassroomSummary } from '@/features/classrooms/types';
 import { classes, dashboard } from '@/routes/teacher';
 import { show } from '@/routes/teacher/classes';
@@ -32,9 +33,22 @@ export default function LoginCards({
                             Login cards
                         </h1>
                     </div>
-                    <Button onClick={() => window.print()}>
-                        <Printer aria-hidden="true" /> Print cards
-                    </Button>
+                    <div className="flex gap-2">
+                        <Button
+                            variant="outline"
+                            onClick={() =>
+                                downloadText(
+                                    `${classroom.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-logins.csv`,
+                                    cardsCsv(cards, loginUrl),
+                                )
+                            }
+                        >
+                            <Download aria-hidden="true" /> Download spreadsheet
+                        </Button>
+                        <Button onClick={() => window.print()}>
+                            <Printer aria-hidden="true" /> Print cards
+                        </Button>
+                    </div>
                 </div>
 
                 <div
@@ -47,9 +61,9 @@ export default function LoginCards({
                     />
                     <p>
                         These one-time passwords are shown only now. Print or
-                        copy them before leaving this page. Each student chooses
-                        a new password the first time they sign in. If a card is
-                        lost, use “Reset password” on the class page.
+                        download them before leaving this page. Each student
+                        chooses a new password the first time they sign in. If a
+                        card is lost, use “Reset password” on the class page.
                     </p>
                 </div>
 

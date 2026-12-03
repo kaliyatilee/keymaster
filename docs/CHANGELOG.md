@@ -1,5 +1,10 @@
 # Changelog
 
+## [Spreadsheet import] 2026-12-03
+
+- Teachers can create student logins from an Excel (.xlsx) or CSV file: the browser reads the first sheet (First name / Last name or Name, optional Username), the server checks every row (empty names, duplicates, invalid or taken usernames, plan room), the teacher removes or fixes rows, confirms school consent and gets login cards. Up to 200 rows per import.
+- Login cards can be downloaded as a spreadsheet (shown once, generated in the browser).
+
 ## [Phase 7 – Monetisation] 2026-12-03
 
 ### Added

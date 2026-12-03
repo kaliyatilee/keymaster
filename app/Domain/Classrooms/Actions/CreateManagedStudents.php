@@ -35,20 +35,27 @@ class CreateManagedStudents
     ) {}
 
     /**
-     * @param  list<string>  $names
+     * Each entry is a name, or a name with a preferred username that the
+     * caller has already validated (spreadsheet imports).
+     *
+     * @param  list<string|array{name: string, username?: string|null}>  $students
      * @return list<array{name: string, username: string, password: string}>
      */
-    public function handle(User $teacher, Classroom $classroom, array $names): array
+    public function handle(User $teacher, Classroom $classroom, array $students, string $errorField = 'names'): array
     {
-        $this->capacity->assertCanCreateManagedAccounts($classroom);
-        $this->capacity->assertCanAddStudents($classroom, count($names), 'names');
+        $this->capacity->assertCanCreateManagedAccounts($classroom, $errorField);
+        $this->capacity->assertCanAddStudents($classroom, count($students), $errorField);
 
-        return DB::transaction(function () use ($teacher, $classroom, $names) {
+        return DB::transaction(function () use ($teacher, $classroom, $students) {
             $cards = [];
 
-            foreach ($names as $name) {
+            foreach ($students as $student) {
+                $name = is_string($student) ? $student : $student['name'];
+                $preferred = is_string($student) ? null : ($student['username'] ?? null);
                 $password = $this->temporaryPassword();
-                $username = $this->username($name);
+                $username = $preferred !== null && $preferred !== '' && ! User::withTrashed()->where('username', $preferred)->exists()
+                    ? $preferred
+                    : $this->username($name);
 
                 $user = new User;
                 $user->forceFill([

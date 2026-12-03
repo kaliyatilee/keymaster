@@ -43,7 +43,7 @@ import {
     create as assignmentCreate,
     show as assignmentShow,
 } from '@/routes/teacher/assignments';
-import { archive, joinCode, report } from '@/routes/teacher/classes';
+import { archive, joinCode, report, upload } from '@/routes/teacher/classes';
 import {
     destroy as announcementDestroy,
     store as announcementStore,
@@ -192,13 +192,20 @@ export default function TeacherClassShow({
                     title="Students"
                     action={
                         !addingStudents && (
-                            <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => setAddingStudents(true)}
-                            >
-                                Create student logins
-                            </Button>
+                            <span className="flex gap-2">
+                                <Button asChild size="sm" variant="outline">
+                                    <Link href={upload(classroom.id)}>
+                                        Import from Excel
+                                    </Link>
+                                </Button>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => setAddingStudents(true)}
+                                >
+                                    Create student logins
+                                </Button>
+                            </span>
                         )
                     }
                 >

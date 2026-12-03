@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Teacher\AnnouncementController;
 use App\Http\Controllers\Teacher\AssignmentController;
+use App\Http\Controllers\Teacher\ClassImportController;
 use App\Http\Controllers\Teacher\ClassroomController;
 use App\Http\Controllers\Teacher\ClassStudentController;
 use App\Http\Controllers\Teacher\CompetitionController;
@@ -38,6 +39,13 @@ Route::middleware(['auth', 'verified', 'can:teacher.access'])
             ->middleware('throttle:20,60')
             ->name('classes.students.store');
         Route::get('classes/{classroom}/login-cards', [ClassStudentController::class, 'cards'])->name('classes.cards');
+        Route::get('classes/{classroom}/import', [ClassImportController::class, 'show'])->name('classes.upload');
+        Route::post('classes/{classroom}/import/preview', [ClassImportController::class, 'preview'])
+            ->middleware('throttle:60,60')
+            ->name('classes.upload.preview');
+        Route::post('classes/{classroom}/import', [ClassImportController::class, 'store'])
+            ->middleware('throttle:20,60')
+            ->name('classes.upload.store');
         Route::post('classes/{classroom}/students/{student}/reset-password', [ClassStudentController::class, 'resetPassword'])
             ->middleware('throttle:30,60')
             ->name('classes.students.reset-password');
