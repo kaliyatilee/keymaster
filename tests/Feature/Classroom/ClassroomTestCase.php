@@ -2,21 +2,30 @@
 
 namespace Tests\Feature\Classroom;
 
+use App\Domain\Billing\SubscriptionManager;
 use App\Domain\Classrooms\Actions\ManageClassroom;
 use App\Domain\Classrooms\Actions\ManageMembership;
 use App\Enums\RoleName;
 use App\Models\Assignment;
 use App\Models\Classroom;
 use App\Models\Competition;
+use App\Models\Plan;
 use App\Models\TextPassage;
 use App\Models\User;
 use Tests\Feature\Typing\TypingTestCase;
 
 abstract class ClassroomTestCase extends TypingTestCase
 {
+    /**
+     * A teacher on the paid Tutor plan, so classroom tests are not limited
+     * by the free plan (limits have their own tests).
+     */
     protected function teacher(): User
     {
-        return User::factory()->withRole(RoleName::Teacher)->create();
+        $teacher = User::factory()->withRole(RoleName::Teacher)->create();
+        app(SubscriptionManager::class)->extend(Plan::query()->where('key', 'tutor')->firstOrFail(), 1, $teacher);
+
+        return $teacher;
     }
 
     protected function student(): User

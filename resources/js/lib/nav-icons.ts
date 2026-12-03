@@ -1,9 +1,12 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     Award,
+    BadgeCheck,
     BookOpen,
+    Building2,
     ChartLine,
     ClipboardList,
+    CreditCard,
     FileBarChart,
     Flame,
     Keyboard,
@@ -23,9 +26,12 @@ import {
  */
 const icons: Record<string, LucideIcon> = {
     award: Award,
+    'badge-check': BadgeCheck,
     'book-open': BookOpen,
+    building: Building2,
     'chart-line': ChartLine,
     'clipboard-list': ClipboardList,
+    'credit-card': CreditCard,
     'file-bar-chart': FileBarChart,
     flame: Flame,
     keyboard: Keyboard,

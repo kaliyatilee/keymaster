@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Domain\Billing\Entitlements;
 use App\Domain\Identity\NavigationBuilder;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -14,7 +15,10 @@ class HandleInertiaRequests extends Middleware
      */
     protected $rootView = 'app';
 
-    public function __construct(private readonly NavigationBuilder $navigation) {}
+    public function __construct(
+        private readonly NavigationBuilder $navigation,
+        private readonly Entitlements $entitlements,
+    ) {}
 
     public function version(Request $request): ?string
     {
@@ -40,8 +44,34 @@ class HandleInertiaRequests extends Middleware
                 'user' => $user === null ? null : $this->sharedUser($user),
             ],
             'navigation' => fn () => $this->navigation->for($user),
+            'ads' => fn () => $this->ads($user),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * Ads only for signed-in adults with their own account and no paid
+     * plan. Never for guests (who may be children), minors or school
+     * accounts. The browser still asks for cookie consent before loading.
+     *
+     * @return array{clientId: string, slotId: string}|null
+     */
+    private function ads(?User $user): ?array
+    {
+        $clientId = config('keymaster.ads.client_id');
+        $slotId = config('keymaster.ads.slot_id');
+
+        if (! config('keymaster.ads.enabled') || ! is_string($clientId) || ! is_string($slotId) || $user === null) {
+            return null;
+        }
+
+        $age = $user->age();
+
+        if ($user->isSchoolManaged() || $age === null || $age < 18 || $this->entitlements->isAdFree($user)) {
+            return null;
+        }
+
+        return ['clientId' => $clientId, 'slotId' => $slotId];
     }
 
     /**

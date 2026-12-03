@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Billing\SubscriptionManager;
 use App\Domain\Challenges\ChallengeScheduler;
 use App\Domain\Classrooms\Actions\FinishCompetitions;
 use App\Models\TypingAttemptLog;
@@ -35,4 +36,15 @@ Schedule::call(fn () => app(ChallengeScheduler::class)->ensureCurrent())
 Schedule::call(fn () => app(FinishCompetitions::class)->due())
     ->everyFiveMinutes()
     ->name('competitions:finish-due')
+    ->withoutOverlapping();
+
+// Prepaid plans: expire finished ones and remind payers 7 days before.
+Schedule::call(fn () => app(SubscriptionManager::class)->expireFinished())
+    ->hourly()
+    ->name('billing:expire-subscriptions')
+    ->withoutOverlapping();
+
+Schedule::call(fn () => app(SubscriptionManager::class)->sendReminders())
+    ->dailyAt('07:00')
+    ->name('billing:renewal-reminders')
     ->withoutOverlapping();

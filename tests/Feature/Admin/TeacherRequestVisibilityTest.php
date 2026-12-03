@@ -2,17 +2,17 @@
 
 namespace Tests\Feature\Admin;
 
-use App\Domain\Identity\Notifications\TeacherRequestReceived;
 use App\Domain\Identity\Notifications\TeacherRequestReviewed;
 use App\Enums\RoleName;
 use App\Models\User;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
- * Both sides can see where a teacher request stands: admins get an email
- * and a count in the menu; applicants get a banner and an email.
+ * Both sides can see where a teacher request stands: admins see a count in
+ * the menu; applicants get a banner and an email.
  */
 class TeacherRequestVisibilityTest extends TestCase
 {
@@ -34,28 +34,17 @@ class TeacherRequestVisibilityTest extends TestCase
         ];
     }
 
-    public function test_admins_are_emailed_when_someone_asks_for_a_teacher_account()
+    public function test_adults_who_ask_become_teachers_when_they_verify_their_email()
     {
-        Notification::fake();
-        $admin = User::factory()->withRole(RoleName::Admin)->create();
-        $student = User::factory()->create();
-
         $this->post(route('register.store'), $this->registration('grace@example.com'));
 
         $applicant = User::query()->where('username', 'grace_t')->firstOrFail();
-        Notification::assertSentTo($admin, TeacherRequestReceived::class, fn ($n) => $n->applicant->is($applicant));
-        Notification::assertNotSentTo($student, TeacherRequestReceived::class);
-    }
+        $this->assertFalse($applicant->hasRole(RoleName::Teacher));
 
-    public function test_auto_approved_school_domains_do_not_email_admins()
-    {
-        Notification::fake();
-        config(['keymaster.teacher_auto_approve_domains' => ['school.ac.zw']]);
-        $admin = User::factory()->withRole(RoleName::Admin)->create();
+        event(new Verified($applicant));
 
-        $this->post(route('register.store'), $this->registration('grace@school.ac.zw'));
-
-        Notification::assertNotSentTo($admin, TeacherRequestReceived::class);
+        $applicant->flushPermissionCache();
+        $this->assertTrue($applicant->fresh()->hasRole(RoleName::Teacher));
     }
 
     public function test_the_admin_menu_counts_waiting_requests()

@@ -23,7 +23,7 @@ class TypingSessionController extends Controller
     public function store(Request $request, StartTypingSession $start): JsonResponse
     {
         $data = $request->validate([
-            'type' => ['required', Rule::in(['test', 'practice', 'lesson', 'custom', 'challenge', 'assignment', 'competition'])],
+            'type' => ['required', Rule::in(['test', 'practice', 'lesson', 'custom', 'challenge', 'assignment', 'competition', 'certificate'])],
             'challenge' => ['required_if:type,challenge', 'string', 'max:100'],
             'duration' => ['required_if:type,test', 'integer', Rule::in(StartTypingSession::TEST_DURATIONS)],
             'mode' => ['required_if:type,practice', 'string', Rule::in(PracticeTextGenerator::MODES)],
@@ -44,6 +44,7 @@ class TypingSessionController extends Controller
                 'challenge' => $this->startChallenge($start, $user, (string) $data['challenge']),
                 'assignment' => $start->forAssignment($user, $this->assignment((int) $data['assignment_id'], $user)),
                 'competition' => $start->forCompetition($user, $this->competition((int) $data['competition_id'], $user)),
+                'certificate' => $start->forCertificate($user),
                 default => $start->forCustomText($user, (string) $data['text']),
             };
         } catch (InvalidArgumentException $e) {

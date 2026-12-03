@@ -18,15 +18,18 @@ import type {
 import { classes as classesRoute } from '@/routes';
 import { show as assignmentShow } from '@/routes/assignments';
 import { join, show } from '@/routes/classes';
+import { start as startTeaching } from '@/routes/teaching';
 
 export default function StudentClasses({
     classes,
     assignments,
     canJoin,
+    canStartTeaching,
 }: {
     classes: ClassroomSummary[];
     assignments: AssignmentSummary[];
     canJoin: boolean;
+    canStartTeaching: boolean;
 }) {
     return (
         <>
@@ -67,6 +70,33 @@ export default function StudentClasses({
                             </>
                         )}
                     </Form>
+                )}
+
+                {canStartTeaching && (
+                    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-5">
+                        <div className="max-w-xl text-sm">
+                            <p className="font-semibold">
+                                Teach your own class
+                            </p>
+                            <p className="mt-1 text-muted-foreground">
+                                Tutors, parents and teachers can create a class
+                                for free (up to 5 students who join with a
+                                code). Upgrade for bigger classes and student
+                                logins.
+                            </p>
+                        </div>
+                        <Form {...startTeaching.form()}>
+                            {({ processing }) => (
+                                <Button
+                                    type="submit"
+                                    variant="outline"
+                                    disabled={processing}
+                                >
+                                    Start teaching
+                                </Button>
+                            )}
+                        </Form>
+                    </div>
                 )}
 
                 {classes.length === 0 ? (

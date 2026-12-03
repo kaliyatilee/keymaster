@@ -84,8 +84,18 @@ class TeacherApprovalTest extends TestCase
         event(new Verified($applicant));
         event(new Verified($other));
 
+        // Since Phase 7 every adult who asked becomes a teacher on verification.
         $this->assertTrue($applicant->fresh()->hasRole(RoleName::Teacher));
-        $this->assertFalse($other->fresh()->hasRole(RoleName::Teacher));
+        $this->assertTrue($other->fresh()->hasRole(RoleName::Teacher));
+    }
+
+    public function test_minors_are_not_made_teachers_on_verification()
+    {
+        $child = User::factory()->minor(16)->teacherRequested()->create();
+
+        event(new Verified($child));
+
+        $this->assertFalse($child->fresh()->hasRole(RoleName::Teacher));
     }
 
     public function test_admin_user_list_can_be_filtered()

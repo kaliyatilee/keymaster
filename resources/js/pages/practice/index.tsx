@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, History, PenLine, Timer } from 'lucide-react';
+import { AdSlot } from '@/components/ads/ad-slot';
 import { history, practice } from '@/routes';
 import { custom, mode as modeRoute, test } from '@/routes/practice';
 
@@ -108,6 +109,7 @@ export default function PracticeIndex({ modes, durations }: Props) {
                         </Link>
                     </div>
                 </section>
+                <AdSlot className="mt-2" />
             </div>
         </>
     );

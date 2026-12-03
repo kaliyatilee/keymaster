@@ -7,17 +7,28 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PageHeader } from '@/features/classrooms/components';
+import { limitLines } from '@/features/billing/format';
+import type { CurrentPlan } from '@/features/billing/types';
 import type { ClassroomSummary } from '@/features/classrooms/types';
+import { billing } from '@/routes';
 import { classes as classesRoute, dashboard } from '@/routes/teacher';
 import { show, store } from '@/routes/teacher/classes';
 
 export default function TeacherClasses({
     classes,
     defaultTimezone,
+    plan,
+    schoolName,
 }: {
     classes: ClassroomSummary[];
     defaultTimezone: string;
+    plan: CurrentPlan;
+    schoolName: string | null;
 }) {
+    const activeClasses = classes.filter((c) => !c.archived).length;
+    const atLimit =
+        plan.limits.max_classes !== null &&
+        activeClasses >= plan.limits.max_classes;
     const [creating, setCreating] = useState(classes.length === 0);
     const timezone =
         Intl.DateTimeFormat().resolvedOptions().timeZone || defaultTimezone;
@@ -38,7 +49,38 @@ export default function TeacherClasses({
                     }
                 />
 
-                {creating && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-muted/40 px-5 py-3 text-sm">
+                    <span>
+                        {schoolName ? `${schoolName} · ` : ''}
+                        <span className="font-medium">
+                            {plan.planName}
+                        </span>{' '}
+                        plan:{' '}
+                        {limitLines(
+                            plan.limits,
+                            schoolName ? 'school' : 'individual',
+                        )
+                            .slice(0, 3)
+                            .join(', ')}
+                    </span>
+                    {!plan.paid && (
+                        <Link
+                            href={billing()}
+                            className="font-medium text-primary hover:underline"
+                        >
+                            Upgrade
+                        </Link>
+                    )}
+                </div>
+
+                {creating && atLimit && (
+                    <p className="text-sm text-muted-foreground">
+                        You have reached your plan's class limit. Archive a
+                        class or upgrade to create another.
+                    </p>
+                )}
+
+                {creating && !atLimit && (
                     <Form
                         {...store.form()}
                         className="grid gap-4 rounded-2xl border border-border bg-card p-5 md:grid-cols-2"

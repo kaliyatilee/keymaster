@@ -97,9 +97,36 @@ return [
     |
     */
 
+    // Ads are shown only to signed-in adults without a paid plan, after
+    // they accept advertising cookies. Never to children or school accounts.
     'ads' => [
         'enabled' => (bool) env('ADS_ENABLED', false),
         'client_id' => env('ADSENSE_CLIENT_ID'),
+        'slot_id' => env('ADSENSE_SLOT_ID'),
+    ],
+
+    /*
+    | Payments (prepaid plans and certificates). A gateway is offered only
+    | when its keys are set. Amounts are in USD; the Paynow integration
+    | must be a USD integration.
+    */
+    'payments' => [
+        'currency' => 'USD',
+        'paypal' => [
+            'client_id' => env('PAYPAL_CLIENT_ID'),
+            'secret' => env('PAYPAL_SECRET'),
+            // sandbox or live
+            'mode' => env('PAYPAL_MODE', 'sandbox'),
+        ],
+        'paynow' => [
+            'integration_id' => env('PAYNOW_INTEGRATION_ID'),
+            'integration_key' => env('PAYNOW_INTEGRATION_KEY'),
+        ],
+    ],
+
+    'certificates' => [
+        'price_cents' => (int) env('CERTIFICATE_PRICE_CENTS', 300),
+        'min_accuracy' => 85,
     ],
 
 ];

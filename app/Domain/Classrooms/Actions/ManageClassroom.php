@@ -3,23 +3,32 @@
 namespace App\Domain\Classrooms\Actions;
 
 use App\Domain\Admin\AuditLogger;
+use App\Domain\Billing\ClassCapacity;
+use App\Domain\Billing\Entitlements;
 use App\Domain\Classrooms\JoinCode;
 use App\Models\Classroom;
 use App\Models\User;
 
 class ManageClassroom
 {
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(
+        private readonly AuditLogger $audit,
+        private readonly ClassCapacity $capacity,
+        private readonly Entitlements $entitlements,
+    ) {}
 
     /**
      * @param  array{name: string, description?: string|null, grade_level?: string|null, timezone?: string|null}  $data
      */
     public function create(User $teacher, array $data): Classroom
     {
+        $this->capacity->assertCanCreateClass($teacher);
+
         $classroom = new Classroom;
         $classroom->forceFill([
             'teacher_id' => $teacher->id,
-            'school_id' => $teacher->school_id,
+            // Classes of school teachers belong to the school and use its plan.
+            'school_id' => $this->entitlements->schoolOf($teacher)?->id,
             'name' => $data['name'],
             'description' => $data['description'] ?? null,
             'grade_level' => $data['grade_level'] ?? null,
@@ -53,6 +62,10 @@ class ManageClassroom
 
     public function archive(User $teacher, Classroom $classroom, bool $archived = true): void
     {
+        if (! $archived && $classroom->isArchived()) {
+            $this->capacity->assertCanCreateClass($classroom->teacher, 'archived');
+        }
+
         $classroom->forceFill(['archived_at' => $archived ? now() : null])->save();
         $this->audit->record($archived ? 'class.archived' : 'class.restored', $classroom, actor: $teacher);
     }

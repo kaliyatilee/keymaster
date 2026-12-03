@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Domain\Billing\Entitlements;
 use App\Domain\Classrooms\Actions\ManageClassroom;
 use App\Domain\Classrooms\ClassAnalytics;
 use App\Domain\Classrooms\ClassroomPresenter;
@@ -22,7 +23,7 @@ use Inertia\Response;
 
 class ClassroomController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, Entitlements $entitlements): Response
     {
         /** @var User $teacher */
         $teacher = $request->user();
@@ -37,9 +38,13 @@ class ClassroomController extends Controller
             ->map(fn (Classroom $c) => ClassroomPresenter::classroom($c, true))
             ->all();
 
+        $school = $entitlements->schoolOf($teacher);
+
         return Inertia::render('teacher/classes/index', [
             'classes' => $classes,
             'defaultTimezone' => $teacher->timezone,
+            'plan' => ($school !== null ? $entitlements->forSchool($school) : $entitlements->forUser($teacher))->toArray(),
+            'schoolName' => $school?->name,
         ]);
     }
 

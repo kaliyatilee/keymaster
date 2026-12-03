@@ -3,6 +3,7 @@
 namespace App\Domain\Classrooms\Actions;
 
 use App\Domain\Admin\AuditLogger;
+use App\Domain\Billing\ClassCapacity;
 use App\Domain\Identity\Actions\AssignRole;
 use App\Enums\AccountStatus;
 use App\Enums\AccountType;
@@ -30,6 +31,7 @@ class CreateManagedStudents
     public function __construct(
         private readonly AssignRole $roles,
         private readonly AuditLogger $audit,
+        private readonly ClassCapacity $capacity,
     ) {}
 
     /**
@@ -38,6 +40,9 @@ class CreateManagedStudents
      */
     public function handle(User $teacher, Classroom $classroom, array $names): array
     {
+        $this->capacity->assertCanCreateManagedAccounts($classroom);
+        $this->capacity->assertCanAddStudents($classroom, count($names), 'names');
+
         return DB::transaction(function () use ($teacher, $classroom, $names) {
             $cards = [];
 

@@ -125,6 +125,24 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasMany(ParentalConsent::class);
     }
 
+    /** @return HasMany<Subscription, $this> */
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    /** @return HasMany<SchoolUser, $this> */
+    public function schoolMemberships(): HasMany
+    {
+        return $this->hasMany(SchoolUser::class);
+    }
+
+    /** @return HasMany<Certificate, $this> */
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
+    }
+
     /** @return HasMany<ClassMember, $this> */
     public function classMemberships(): HasMany
     {

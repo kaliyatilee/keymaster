@@ -11,6 +11,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { ageOn } from '@/lib/age';
 import { login } from '@/routes';
 import { privacy, terms } from '@/routes/pages';
+import { register as registerSchool } from '@/routes/schools';
 import { store } from '@/routes/register';
 
 type Props = {
@@ -239,6 +240,12 @@ export default function Register({ passwordRules, consentAge }: Props) {
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}
                             <TextLink href={login()}>Log in</TextLink>
+                            <span className="mt-1 block">
+                                Signing up a school?{' '}
+                                <TextLink href={registerSchool()}>
+                                    Register your school
+                                </TextLink>
+                            </span>
                         </div>
                     </>
                 )}

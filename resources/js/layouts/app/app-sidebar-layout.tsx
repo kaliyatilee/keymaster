@@ -1,3 +1,4 @@
+import { AdConsentBanner } from '@/components/ads/ad-consent-banner';
 import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -17,6 +18,7 @@ export default function AppSidebarLayout({
                 <TeacherRequestBanner />
                 {children}
             </AppContent>
+            <AdConsentBanner />
         </AppShell>
     );
 }

@@ -14,6 +14,8 @@ declare module '@inertiajs/core' {
             auth: Auth;
             navigation: ServerNavItem[];
             sidebarOpen: boolean;
+            /** Set only when this signed-in adult may see ads. */
+            ads: { clientId: string; slotId: string } | null;
             [key: string]: unknown;
         };
     }

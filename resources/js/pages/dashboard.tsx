@@ -8,6 +8,7 @@ import {
     Target,
     Timer,
 } from 'lucide-react';
+import { AdSlot } from '@/components/ads/ad-slot';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -367,6 +368,7 @@ export default function Dashboard({
                         </div>
                     </div>
                 </section>
+                <AdSlot className="mt-2" />
             </div>
         </>
     );

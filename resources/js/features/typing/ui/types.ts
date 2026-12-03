@@ -7,7 +7,8 @@ export type SessionRequest =
     | { type: 'custom'; text: string }
     | { type: 'challenge'; challenge: string }
     | { type: 'assignment'; assignment_id: number }
-    | { type: 'competition'; competition_id: number };
+    | { type: 'competition'; competition_id: number }
+    | { type: 'certificate' };
 
 export type Rewards = {
     xp: { key: string; label: string; amount: number }[];

@@ -2,6 +2,7 @@
 
 namespace App\Domain\Typing\Actions;
 
+use App\Domain\Certificates\CertificateIssuer;
 use App\Domain\Content\PracticeTextGenerator;
 use App\Domain\Content\TextNormaliser;
 use App\Domain\Typing\Replay\TypingRules;
@@ -47,6 +48,24 @@ class StartTypingSession
             contentType: 'generated',
             body: $this->testText->build($durationSeconds),
             rules: new TypingRules('allowed', $durationSeconds * 1000, false),
+        );
+    }
+
+    /**
+     * The certificate test: a fixed-length timed test whose validated result
+     * can be turned into a verified certificate (see CertificateIssuer).
+     */
+    public function forCertificate(User $user): TypingSession
+    {
+        $seconds = CertificateIssuer::DURATION_SECONDS;
+
+        return $this->create(
+            user: $user,
+            contextType: 'test',
+            mode: CertificateIssuer::MODE,
+            contentType: 'generated',
+            body: $this->testText->build($seconds),
+            rules: new TypingRules('allowed', $seconds * 1000, false),
         );
     }
 

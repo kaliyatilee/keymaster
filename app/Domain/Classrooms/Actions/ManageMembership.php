@@ -3,6 +3,7 @@
 namespace App\Domain\Classrooms\Actions;
 
 use App\Domain\Admin\AuditLogger;
+use App\Domain\Billing\ClassCapacity;
 use App\Domain\Classrooms\JoinCode;
 use App\Enums\RoleName;
 use App\Models\ClassMember;
@@ -12,7 +13,10 @@ use Illuminate\Validation\ValidationException;
 
 class ManageMembership
 {
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(
+        private readonly AuditLogger $audit,
+        private readonly ClassCapacity $capacity,
+    ) {}
 
     /**
      * A student joins with a code. Students removed by their teacher cannot
@@ -43,6 +47,8 @@ class ManageMembership
 
             return $classroom;
         }
+
+        $this->capacity->assertCanAddStudents($classroom);
 
         (new ClassMember)->forceFill([
             'class_id' => $classroom->id,

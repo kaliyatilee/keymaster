@@ -8,6 +8,7 @@ import {
     about,
     courses,
     leaderboard,
+    pricing,
     privacy,
     terms,
     typingTest,
@@ -17,6 +18,7 @@ const links = [
     { title: 'Courses', href: courses() },
     { title: 'Typing Test', href: typingTest() },
     { title: 'Leaderboard', href: leaderboard() },
+    { title: 'Pricing', href: pricing() },
     { title: 'About', href: about() },
 ];
 

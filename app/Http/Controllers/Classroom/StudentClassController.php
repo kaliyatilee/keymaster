@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Classroom;
 use App\Domain\Classrooms\Actions\FinishCompetitions;
 use App\Domain\Classrooms\Actions\ManageMembership;
 use App\Domain\Classrooms\ClassroomPresenter;
+use App\Domain\Identity\Actions\BecomeTeacher;
 use App\Domain\Leaderboards\LeaderboardQuery;
 use App\Domain\Leaderboards\PeriodKey;
+use App\Enums\RoleName;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Assignment;
@@ -29,7 +31,7 @@ use Inertia\Response;
  */
 class StudentClassController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request, BecomeTeacher $becomeTeacher): Response
     {
         /** @var User $user */
         $user = $request->user();
@@ -49,6 +51,7 @@ class StudentClassController extends Controller
                 ->where('status', 'published')->where('opens_at', '<=', now())->where('due_at', '>', now()->subDays(7))
                 ->orderBy('due_at')->limit(20)),
             'canJoin' => $user->hasPermission('classes.join'),
+            'canStartTeaching' => ! $user->hasRole(RoleName::Teacher) && $becomeTeacher->canTeach($user),
         ]);
     }
 

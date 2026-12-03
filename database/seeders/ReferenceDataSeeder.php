@@ -16,6 +16,7 @@ class ReferenceDataSeeder extends Seeder
             LevelsSeeder::class,
             CourseCatalogSeeder::class,
             GamificationSeeder::class,
+            PlanSeeder::class,
         ]);
     }
 }

@@ -1,5 +1,20 @@
 # Changelog
 
+## [Phase 7 – Monetisation] 2026-12-03
+
+### Added
+
+- Plans with prepaid 1-, 3- and 12-month prices; limits on classes, students, student logins and teachers.
+- School self-registration, school administrator page, adding/removing teachers.
+- PayPal and Paynow checkout, receipts, renewal reminders, expiry, admin manual payments.
+- Verified typing certificates with public verification and QR code.
+- Pricing page; adult-only ads with cookie consent.
+- Tables: `school_users`, `plans`, `plan_prices`, `subscriptions`, `payments`, `certificates`; `schools.owner_id/phone/city`.
+
+### Changed
+
+- Any verified adult can start teaching without admin approval (free plan limits apply); admins are no longer emailed about teacher requests.
+
 ## [Teacher request visibility] 2026-12-03
 
 - Admins get an email for each new teacher request (except auto-approved school domains) and a "Teacher requests" menu item with a waiting count.

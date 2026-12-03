@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\BillingAdminController;
 use App\Http\Controllers\Admin\TeacherRequestController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ComingSoonController;
@@ -20,6 +21,11 @@ Route::middleware(['auth', 'verified', 'can:admin.access'])
             Route::get('teacher-requests', [TeacherRequestController::class, 'index'])->name('teacher-requests.index');
             Route::post('teacher-requests/{user}/approve', [TeacherRequestController::class, 'approve'])->name('teacher-requests.approve');
             Route::post('teacher-requests/{user}/reject', [TeacherRequestController::class, 'reject'])->name('teacher-requests.reject');
+        });
+
+        Route::middleware('can:monetisation.manage')->group(function () {
+            Route::get('billing', [BillingAdminController::class, 'index'])->name('billing');
+            Route::post('billing/payments', [BillingAdminController::class, 'record'])->name('billing.record');
         });
 
         Route::get('courses', ComingSoonController::class)->defaults('feature', 'admin-courses')->name('courses');

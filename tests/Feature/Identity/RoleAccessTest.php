@@ -68,15 +68,15 @@ class RoleAccessTest extends TestCase
         )->pluck('title')->all();
 
         $this->assertSame(
-            ['Dashboard', 'Practice', 'Courses', 'Challenges', 'Leaderboards', 'My Classes', 'Profile'],
+            ['Dashboard', 'Practice', 'Courses', 'Challenges', 'Leaderboards', 'My Classes', 'Certificates', 'Profile'],
             $titles($student, 'dashboard'),
         );
         $this->assertSame(
-            ['Dashboard', 'My Classes', 'Students', 'Assignments', 'Competitions', 'Reports', 'Profile'],
+            ['Dashboard', 'My Classes', 'Students', 'Assignments', 'Competitions', 'Reports', 'Billing', 'Certificates', 'Profile'],
             $titles($teacher, 'teacher.dashboard'),
         );
         $this->assertSame(
-            ['Dashboard', 'Users', 'Teacher requests', 'Courses', 'Lessons', 'Classes', 'Challenges', 'Achievements', 'Analytics', 'Settings'],
+            ['Dashboard', 'Users', 'Teacher requests', 'Billing', 'Courses', 'Lessons', 'Classes', 'Challenges', 'Achievements', 'Analytics', 'Settings'],
             $titles($admin, 'admin.dashboard'),
         );
     }

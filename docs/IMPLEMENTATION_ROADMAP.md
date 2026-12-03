@@ -8,7 +8,7 @@
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
 | 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ✅ Complete            |
 | 6     | Admin portal                                                                                          | ⏳                     |
-| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
+| 7     | Monetisation: plans, schools, PayPal & Paynow, certificates, adult-only ads                           | 🔄 In CI               |
 | 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
 
 ## Phase 2 checklist
@@ -62,6 +62,21 @@
 - [x] Rewards panel on results; challenges, leaderboard and achievements pages; live dashboard and landing preview
 - [x] Tests for XP idempotency and caps, levels, streaks (incl. timezones), achievements, challenges and ranking
 - [x] CI green on GitHub (176 PHP tests)
+
+## Phase 7 checklist (monetisation)
+
+- [x] Plans: Free (1 class, 5 students), Tutor, School Free (2 teachers, 30 students), School Standard, School Plus; prepaid 1, 3 or 12 months (prices in `database/seeders/PlanSeeder.php`)
+- [x] Limits enforced on creating classes, joining, student logins and teachers; nothing deleted when a plan ends
+- [x] Schools register themselves (instant; admin must be 18+ and verify email); school admins add/remove teachers; new teachers set a password from an email link
+- [x] Adults can start teaching without admin approval ("I'm a teacher" at sign-up is granted on email verification)
+- [x] PayPal (Orders v2: create, approve, capture; amount checked) and Paynow (initiate, result URL with hash check, poll URL as the source of truth)
+- [x] Payments applied exactly once; receipts; payment emails; renewal reminder 7 days before; hourly expiry
+- [x] Admin billing: payments list, manual bank-transfer/cash payments, plans ending soon
+- [x] Verified certificates: 2-minute test, paid issue within 7 days, public verification page with QR code, printable
+- [x] Ads only for signed-in adults without a paid plan, after cookie consent (never guests, minors or school accounts)
+- [ ] CI green on GitHub
+- [ ] Automatic PayPal renewals (subscriptions API) — not planned; plans are prepaid
+- [ ] Admin screen to edit plan prices (Phase 6 admin portal); edit the seeder for now
 
 ## Phase 5 checklist
 

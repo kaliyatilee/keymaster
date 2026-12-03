@@ -30,6 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trimStrings(except: [$isKeystrokeLog]);
         $middleware->convertEmptyStringsToNull(except: [$isKeystrokeLog]);
 
+        // Paynow posts payment status updates server-to-server (verified by hash).
+        $middleware->validateCsrfTokens(except: ['billing/paynow/*/result']);
+
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,

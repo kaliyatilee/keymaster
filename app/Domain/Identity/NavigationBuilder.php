@@ -2,6 +2,7 @@
 
 namespace App\Domain\Identity;
 
+use App\Domain\Billing\Entitlements;
 use App\Enums\RoleName;
 use App\Models\User;
 
@@ -13,6 +14,8 @@ use App\Models\User;
  */
 class NavigationBuilder
 {
+    public function __construct(private readonly Entitlements $entitlements) {}
+
     /**
      * @return list<NavItem>
      */
@@ -24,7 +27,7 @@ class NavigationBuilder
 
         return match (true) {
             $user->hasRole(RoleName::Admin) => $this->admin(),
-            $user->hasRole(RoleName::Teacher) => $this->teacher(),
+            $user->hasRole(RoleName::Teacher) => $this->teacher($user),
             default => $this->student(),
         };
     }
@@ -39,22 +42,28 @@ class NavigationBuilder
             $this->item('Challenges', 'challenges', 'flame'),
             $this->item('Leaderboards', 'pages.leaderboard', 'trophy'),
             $this->item('My Classes', 'classes', 'users'),
+            $this->item('Certificates', 'certificates', 'badge-check'),
             $this->item('Profile', 'profile.edit', 'user'),
         ];
     }
 
     /** @return list<NavItem> */
-    private function teacher(): array
+    private function teacher(User $user): array
     {
-        return [
+        $isSchoolAdmin = $this->entitlements->adminSchoolOf($user) !== null;
+
+        return array_values(array_filter([
             $this->item('Dashboard', 'teacher.dashboard', 'layout-grid'),
             $this->item('My Classes', 'teacher.classes', 'school'),
             $this->item('Students', 'teacher.students', 'users'),
             $this->item('Assignments', 'teacher.assignments', 'clipboard-list'),
             $this->item('Competitions', 'teacher.competitions', 'trophy'),
             $this->item('Reports', 'teacher.reports', 'file-bar-chart'),
+            $isSchoolAdmin ? $this->item('School', 'school.show', 'building') : null,
+            $this->item('Billing', 'billing', 'credit-card'),
+            $this->item('Certificates', 'certificates', 'badge-check'),
             $this->item('Profile', 'profile.edit', 'user'),
-        ];
+        ]));
     }
 
     /** @return list<NavItem> */
@@ -64,6 +73,7 @@ class NavigationBuilder
             $this->item('Dashboard', 'admin.dashboard', 'layout-grid'),
             $this->item('Users', 'admin.users.index', 'users'),
             $this->item('Teacher requests', 'admin.teacher-requests.index', 'user-check', $this->pendingTeacherRequests()),
+            $this->item('Billing', 'admin.billing', 'credit-card'),
             $this->item('Courses', 'admin.courses', 'book-open'),
             $this->item('Lessons', 'admin.lessons', 'list-checks'),
             $this->item('Classes', 'admin.classes', 'school'),
