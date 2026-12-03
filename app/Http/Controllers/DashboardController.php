@@ -8,15 +8,15 @@ use App\Domain\Leaderboards\PeriodKey;
 use App\Domain\Typing\TypingPresenter;
 use App\Models\Achievement;
 use App\Models\Leaderboard;
-use App\Models\UserStreak;
-use Illuminate\Support\Facades\DB;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Models\Level;
 use App\Models\TypingAttempt;
 use App\Models\User;
+use App\Models\UserStreak;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -83,15 +83,14 @@ class DashboardController extends Controller
      */
     private function achievements(User $user): array
     {
-        $recent = DB::table('user_achievements as ua')
+        $recent = array_values(DB::table('user_achievements as ua')
             ->join('achievements as a', 'a.id', '=', 'ua.achievement_id')
             ->where('ua.user_id', $user->id)
             ->orderByDesc('ua.unlocked_at')
             ->limit(3)
             ->get(['a.name', 'a.icon', 'ua.unlocked_at'])
             ->map(fn (object $row) => ['name' => (string) $row->name, 'icon' => (string) $row->icon, 'unlockedAt' => (string) $row->unlocked_at])
-            ->values()
-            ->all();
+            ->all());
 
         return [
             'unlocked' => DB::table('user_achievements')->where('user_id', $user->id)->count(),

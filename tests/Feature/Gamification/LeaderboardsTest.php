@@ -122,6 +122,7 @@ class LeaderboardsTest extends TypingTestCase
     {
         $user = User::factory()->create();
         $this->takeTest($user);
+        $this->app['auth']->guard('web')->logout();
 
         $this->get(route('pages.leaderboard', ['period' => 'daily']))
             ->assertInertia(fn ($page) => $page->component('leaderboard/index')->where('period', 'daily')->has('board.rows', 1)->where('me', null));

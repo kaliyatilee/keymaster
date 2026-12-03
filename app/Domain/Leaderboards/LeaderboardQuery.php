@@ -33,7 +33,7 @@ class LeaderboardQuery
                 DB::raw('RANK() OVER (ORDER BY e.score DESC, e.accuracy DESC, e.achieved_at ASC) AS rank_position'),
             ]);
 
-        $rows = DB::query()
+        $rows = array_values(DB::query()
             ->fromSub($ranked, 'ranked')
             ->orderBy('rank_position')
             ->orderBy('user_id')
@@ -49,8 +49,7 @@ class LeaderboardQuery
                 'accuracy' => (float) $row->accuracy,
                 'achievedAt' => (string) $row->achieved_at,
             ])
-            ->values()
-            ->all();
+            ->all());
 
         return ['rows' => $rows, 'total' => $total, 'page' => $page, 'lastPage' => $lastPage];
     }

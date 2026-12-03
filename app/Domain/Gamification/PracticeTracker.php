@@ -39,7 +39,7 @@ class PracticeTracker
             ->lockForUpdate()
             ->first(['practice_ms', 'qualified']);
 
-        $goalMs = max(1, $user->profile?->daily_goal_minutes ?? 10) * 60_000;
+        $goalMs = max(1, $user->profile->daily_goal_minutes ?? 10) * 60_000;
 
         if ($day === null || (bool) $day->qualified || (int) $day->practice_ms < $goalMs) {
             return;

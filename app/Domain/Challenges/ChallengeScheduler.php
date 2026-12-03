@@ -94,6 +94,6 @@ class ChallengeScheduler
             throw new \RuntimeException('No system passages available for challenges. Run the CourseCatalogSeeder.');
         }
 
-        return TextPassage::query()->findOrFail($ids[crc32($slug) % $ids->count()]);
+        return TextPassage::query()->whereKey((int) $ids[crc32($slug) % $ids->count()])->firstOrFail();
     }
 }
