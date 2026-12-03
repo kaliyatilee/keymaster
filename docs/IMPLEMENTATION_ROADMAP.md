@@ -8,7 +8,7 @@
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
 | 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ✅ Complete            |
 | 6     | Admin portal                                                                                          | ⏳                     |
-| 7     | Monetisation: plans, schools, PayPal & Paynow, certificates, adult-only ads                           | 🔄 In CI               |
+| 7     | Monetisation: plans, schools, PayPal & Paynow, certificates, adult-only ads                           | ✅ Complete            |
 | 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
 
 ## Phase 2 checklist
@@ -74,7 +74,7 @@
 - [x] Admin billing: payments list, manual bank-transfer/cash payments, plans ending soon
 - [x] Verified certificates: 2-minute test, paid issue within 7 days, public verification page with QR code, printable
 - [x] Ads only for signed-in adults without a paid plan, after cookie consent (never guests, minors or school accounts)
-- [ ] CI green on GitHub
+- [x] CI green on GitHub (259 PHP tests)
 - [ ] Automatic PayPal renewals (subscriptions API) — not planned; plans are prepaid
 - [ ] Admin screen to edit plan prices (Phase 6 admin portal); edit the seeder for now
 
