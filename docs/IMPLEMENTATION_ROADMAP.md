@@ -1,15 +1,15 @@
 # Implementation Roadmap and Checklist
 
-| Phase | Scope                                                                                                 | Status                        |
-| ----- | ----------------------------------------------------------------------------------------------------- | ----------------------------- |
-| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17        |
-| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete                   |
-| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete                   |
-| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | 🟡 Code complete; awaiting CI |
-| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                            |
-| 6     | Admin portal                                                                                          | ⏳                            |
-| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                            |
-| 8     | QA, accessibility, performance, deployment                                                            | ⏳                            |
+| Phase | Scope                                                                                                 | Status                 |
+| ----- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17 |
+| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete            |
+| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
+| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                     |
+| 6     | Admin portal                                                                                          | ⏳                     |
+| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
+| 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
 
 ## Phase 2 checklist
 
@@ -61,7 +61,7 @@
 - [x] Leaderboards: today, this week, this month, all time, per challenge; eligibility, privacy and tie-break rules
 - [x] Rewards panel on results; challenges, leaderboard and achievements pages; live dashboard and landing preview
 - [x] Tests for XP idempotency and caps, levels, streaks (incl. timezones), achievements, challenges and ranking
-- [ ] CI green on GitHub
+- [x] CI green on GitHub (176 PHP tests)
 
 ## Known gaps carried forward
 
