@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
@@ -73,10 +74,7 @@ class RegistrationTest extends TestCase
     public function test_registration_marks_accounts_verified_when_verification_is_disabled()
     {
         config(['keymaster.require_email_verification' => false]);
-        config(['fortify.features' => array_values(array_diff(
-            config('fortify.features'),
-            [Features::emailVerification()],
-        ))]);
+        Notification::fake();
 
         $response = $this->post(route('register.store'), $this->payload());
 
@@ -86,6 +84,13 @@ class RegistrationTest extends TestCase
 
         $this->assertNotNull($user->email_verified_at);
         $this->assertTrue($user->hasVerifiedEmail());
+        Notification::assertNothingSent();
+    }
+
+    public function test_email_verification_routes_always_exist_for_the_frontend()
+    {
+        $this->assertTrue(Features::enabled(Features::emailVerification()));
+        $this->assertTrue(Route::has('verification.send'));
     }
 
     public function test_date_of_birth_is_encrypted_at_rest()

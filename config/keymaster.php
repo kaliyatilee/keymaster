@@ -18,7 +18,12 @@ return [
 
     'minimum_age' => 5,
 
-    'require_email_verification' => (bool) env('KEYMASTER_REQUIRE_EMAIL_VERIFICATION', true),
+    /*
+    | Skipping email verification is a local-development convenience only.
+    | It is always required in production, whatever the .env says.
+    */
+    'require_email_verification' => env('APP_ENV') === 'production'
+        || (bool) env('KEYMASTER_REQUIRE_EMAIL_VERIFICATION', true),
 
     'consent_link_expires_days' => 14,
 

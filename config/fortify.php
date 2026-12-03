@@ -160,10 +160,14 @@ return [
     |
     */
 
-    'features' => array_values(array_filter([
+    // Email verification stays registered even when KeyMaster skips it
+    // (KEYMASTER_REQUIRE_EMAIL_VERIFICATION=false): the frontend's generated
+    // route helpers import these routes, and this file is loaded before
+    // config/keymaster.php, so it cannot read that setting anyway.
+    'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        config('keymaster.require_email_verification') ? Features::emailVerification() : null,
+        Features::emailVerification(),
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
@@ -172,6 +176,6 @@ return [
         Features::passkeys([
             'confirmPassword' => true,
         ]),
-    ])),
+    ],
 
 ];
