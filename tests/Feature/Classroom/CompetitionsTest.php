@@ -3,6 +3,7 @@
 namespace Tests\Feature\Classroom;
 
 use App\Domain\Classrooms\Actions\FinishCompetitions;
+use App\Models\Achievement;
 use App\Models\Competition;
 use App\Models\CompetitionParticipant;
 use App\Models\User;
@@ -16,7 +17,8 @@ class CompetitionsTest extends ClassroomTestCase
     {
         $session = $this->startTyping($student, ['type' => 'competition', 'competition_id' => $competition->id]);
         $this->assertSame(60000, $session['rules']['timeLimitMs']);
-        $this->submit($student, $session['id'], array_slice($this->typeLog($session['text'], $mistakes, $gaps), 0, 320))->assertOk();
+        // The whole passage: fast typists finish the text, slower ones run out of time.
+        $this->submit($student, $session['id'], $this->typeLog($session['text'], $mistakes, $gaps))->assertOk();
     }
 
     public function test_a_teacher_schedules_a_competition_for_their_class()
@@ -87,11 +89,11 @@ class CompetitionsTest extends ClassroomTestCase
 
         $this->assertDatabaseHas('user_achievements', [
             'user_id' => $fast->id,
-            'achievement_id' => \App\Models\Achievement::query()->where('key', 'competition_winner')->value('id'),
+            'achievement_id' => Achievement::query()->where('key', 'competition_winner')->value('id'),
         ]);
         $this->assertDatabaseMissing('user_achievements', [
             'user_id' => $medium->id,
-            'achievement_id' => \App\Models\Achievement::query()->where('key', 'competition_winner')->value('id'),
+            'achievement_id' => Achievement::query()->where('key', 'competition_winner')->value('id'),
         ]);
 
         $this->actingAs($fast)->get(route('competitions.show', $competition))
@@ -117,7 +119,7 @@ class CompetitionsTest extends ClassroomTestCase
         $this->assertSame(1, CompetitionParticipant::query()->where('user_id', $a->id)->value('final_rank'));
         $this->assertDatabaseMissing('user_achievements', [
             'user_id' => $a->id,
-            'achievement_id' => \App\Models\Achievement::query()->where('key', 'competition_winner')->value('id'),
+            'achievement_id' => Achievement::query()->where('key', 'competition_winner')->value('id'),
         ]);
     }
 

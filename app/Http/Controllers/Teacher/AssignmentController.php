@@ -14,6 +14,7 @@ use App\Models\Lesson;
 use App\Models\TextPassage;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -218,9 +219,9 @@ class AssignmentController extends Controller
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Builder<TextPassage>
+     * @return Builder<TextPassage>
      */
-    private function passageQuery(User $teacher): \Illuminate\Database\Eloquent\Builder
+    private function passageQuery(User $teacher): Builder
     {
         return TextPassage::query()
             ->where('status', 'active')

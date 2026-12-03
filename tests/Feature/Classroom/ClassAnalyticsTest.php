@@ -8,6 +8,7 @@ use App\Domain\Leaderboards\PeriodKey;
 use App\Models\Leaderboard;
 use App\Models\TypingSession;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -29,8 +30,8 @@ class ClassAnalyticsTest extends ClassroomTestCase
             'content_body' => 'x',
             'content_checksum' => hash('sha256', 'x'),
             'rules' => ['backspace' => 'allowed', 'timeLimitMs' => 60000, 'allowPause' => false],
-            'issued_at' => $endedAt,
-            'expires_at' => $endedAt,
+            'issued_at' => Carbon::parse($endedAt)->subMinutes(2),
+            'expires_at' => Carbon::parse($endedAt)->addHour(),
             'consumed_at' => $endedAt,
         ])->save();
 

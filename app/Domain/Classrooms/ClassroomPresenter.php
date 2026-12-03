@@ -24,7 +24,10 @@ final class ClassroomPresenter
             'description' => $classroom->description,
             'gradeLevel' => $classroom->grade_level,
             'archived' => $classroom->isArchived(),
-            'studentCount' => (int) ($classroom->getAttribute('students_count') ?? $classroom->students()->count()),
+            // withCount() is optional; strict mode forbids reading a missing attribute.
+            'studentCount' => array_key_exists('students_count', $classroom->getAttributes())
+                ? (int) $classroom->getAttribute('students_count')
+                : $classroom->students()->count(),
             'teacher' => $classroom->teacher->profile !== null ? $classroom->teacher->profile->display_name : $classroom->teacher->name,
         ] + ($withCode ? [
             'joinCode' => $classroom->join_code,
@@ -46,7 +49,7 @@ final class ClassroomPresenter
             'instructions' => $assignment->instructions,
             'content' => $assignment->lesson !== null
                 ? 'Lesson: '.$assignment->lesson->title
-                : 'Text: '.($assignment->passage?->title ?? 'Custom text'),
+                : 'Text: '.($assignment->passage->title ?? 'Custom text'),
             'timeLimitSeconds' => $assignment->time_limit_seconds,
             'targetWpm' => $assignment->target_wpm,
             'minAccuracy' => $assignment->minAccuracy(),
@@ -89,7 +92,7 @@ final class ClassroomPresenter
             'id' => $announcement->id,
             'body' => $announcement->body,
             'author' => $announcement->author->profile !== null ? $announcement->author->profile->display_name : $announcement->author->name,
-            'createdAt' => $announcement->created_at?->toISOString(),
+            'createdAt' => $announcement->created_at->toISOString(),
         ];
     }
 

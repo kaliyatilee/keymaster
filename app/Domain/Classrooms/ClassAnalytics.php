@@ -3,6 +3,7 @@
 namespace App\Domain\Classrooms;
 
 use App\Models\Classroom;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -200,7 +201,7 @@ class ClassAnalytics
     /**
      * @param  list<int>  $ids
      */
-    private function countedAttempts(array $ids): \Illuminate\Database\Query\Builder
+    private function countedAttempts(array $ids): Builder
     {
         return DB::table('typing_attempts')
             ->whereIn('user_id', $ids)

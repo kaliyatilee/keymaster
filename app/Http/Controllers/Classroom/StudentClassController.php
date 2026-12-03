@@ -14,7 +14,9 @@ use App\Models\AssignmentSubmission;
 use App\Models\Classroom;
 use App\Models\Competition;
 use App\Models\Leaderboard;
+use App\Models\TypingAttempt;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -151,10 +153,10 @@ class StudentClassController extends Controller
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder<Assignment>  $query
+     * @param  Builder<Assignment>  $query
      * @return list<array<string, mixed>>
      */
-    private function assignmentsFor(User $user, \Illuminate\Database\Eloquent\Builder $query): array
+    private function assignmentsFor(User $user, Builder $query): array
     {
         $assignments = $query->with(['classroom', 'lesson', 'passage'])->get();
         $submissions = AssignmentSubmission::query()
@@ -188,7 +190,7 @@ class StudentClassController extends Controller
 
     private function attemptsUsed(User $user, Assignment $assignment): int
     {
-        return \App\Models\TypingAttempt::query()
+        return TypingAttempt::query()
             ->where('user_id', $user->id)
             ->where('context_type', 'assignment')
             ->where('context_id', $assignment->id)
