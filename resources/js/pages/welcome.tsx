@@ -136,7 +136,7 @@ const classroom = [
 
 const faqs = [
     {
-        q: 'Is KeyMaster free?',
+        q: 'Is TypingLeague free?',
         a: 'Yes. Lessons, practice and the typing test are free. We plan optional paid features for schools later, and the core learning will stay free.',
     },
     {
@@ -144,12 +144,12 @@ const faqs = [
         a: 'We count correct characters, divide by five (the standard length of a "word"), and divide by the minutes you actually spent typing. Accuracy is correct keystrokes divided by all keystrokes.',
     },
     {
-        q: 'Can children use KeyMaster?',
+        q: 'Can children use TypingLeague?',
         a: 'Yes. Children under the consent age need a parent or guardian to approve their account by email, or they can use an account created by their school. Profiles of under-18s stay private and they see no ads.',
     },
     {
         q: 'Do I need to install anything?',
-        a: 'No. KeyMaster runs in your web browser on a computer, laptop or tablet with a keyboard.',
+        a: 'No. TypingLeague runs in your web browser on a computer, laptop or tablet with a keyboard.',
     },
     {
         q: 'How do teachers get access?',
@@ -175,7 +175,7 @@ export default function Welcome({
             <Head title="Learn to type faster and more accurately">
                 <meta
                     name="description"
-                    content="KeyMaster teaches keyboard skills with step-by-step typing courses, daily practice, challenges and leaderboards, for individuals and classrooms."
+                    content="TypingLeague teaches keyboard skills with step-by-step typing courses, daily practice, challenges and leaderboards, for individuals and classrooms."
                 />
             </Head>
 

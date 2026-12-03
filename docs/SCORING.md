@@ -1,6 +1,6 @@
 # Scoring Methodology
 
-KeyMaster computes every result twice with identical code: live in the browser (`resources/js/features/typing/engine`) and officially on the server (`app/Domain/Typing/Replay`). Only the server's numbers are stored.
+TypingLeague computes every result twice with identical code: live in the browser (`resources/js/features/typing/engine`) and officially on the server (`app/Domain/Typing/Replay`). Only the server's numbers are stored.
 
 ## Definitions
 

@@ -74,7 +74,7 @@ export default function LoginCards({
                             className="break-inside-avoid rounded-2xl border-2 border-dashed border-border bg-card p-5 print:rounded-none"
                         >
                             <p className="text-xs tracking-wide text-muted-foreground uppercase">
-                                KeyMaster · {classroom.name}
+                                TypingLeague · {classroom.name}
                             </p>
                             <p className="mt-2 text-lg font-semibold">
                                 {card.name}

@@ -2,7 +2,7 @@
 
 ## Vision
 
-KeyMaster is a web-based keyboard-learning platform that helps people improve typing speed, accuracy and keyboard proficiency, combining structured courses, daily practice, gamification and fair competition.
+TypingLeague is a web-based keyboard-learning platform that helps people improve typing speed, accuracy and keyboard proficiency, combining structured courses, daily practice, gamification and fair competition.
 
 ## Audiences
 

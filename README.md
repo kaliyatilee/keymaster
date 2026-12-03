@@ -1,4 +1,6 @@
-# KeyMaster
+# TypingLeague
+
+> Formerly KeyMaster. Internal names (`config/keymaster.php`, `KEYMASTER_*` variables, `keymaster:*` commands, database names) keep the old name so existing installs keep working.
 
 A keyboard-learning and typing competition platform for individual learners and schools.
 

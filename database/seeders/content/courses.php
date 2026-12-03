@@ -1,7 +1,7 @@
 <?php
 
 /*
-| KeyMaster starter curriculum. Original text written for KeyMaster.
+| TypingLeague starter curriculum. Original text written for TypingLeague.
 | Each lesson: [slug, title, mode, difficulty, minutes, passing accuracy,
 |               target WPM, XP, backspace mode, time limit (s) or null,
 |               description, instructions, text]
@@ -129,7 +129,7 @@ return [
             ['technical-text', 'Technical text', 'punctuation', 5, 6, 94, 28, 40, 'allowed', null,
                 'Code-like text with brackets, operators and quotes.',
                 'Programmers type many symbols. Keep your hands anchored on the home row while reaching for them.',
-                'if (score > 90) { level = level + 1; } else { level = level - 1; } let name = "KeyMaster"; total += items[3] * 2;'],
+                'if (score > 90) { level = level + 1; } else { level = level - 1; } let name = "TypingLeague"; total += items[3] * 2;'],
             ['final-review', 'Final review', 'paragraphs', 5, 8, 95, 40, 50, 'allowed', null,
                 'Everything together. Reach 40 WPM at 95% accuracy to complete the course.',
                 'This is your graduation lesson. Breathe, relax and type the way you have practised.',

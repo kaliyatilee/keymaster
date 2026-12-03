@@ -244,7 +244,7 @@ export default function ImportStudents({
                                         variant="outline"
                                         onClick={() =>
                                             downloadText(
-                                                'keymaster-students-template.csv',
+                                                'typingleague-students-template.csv',
                                                 TEMPLATE_CSV,
                                             )
                                         }

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Renamed to TypingLeague] 2026-12-03
+
+- The product is now called **TypingLeague** in the interface, emails, docs and default `APP_NAME`. New "T" keycap logo and favicons (replacing the default Laravel icon).
+- The top level is renamed from "KeyMaster" to "Typing Legend".
+- Internal names are unchanged so existing installs keep working: `config/keymaster.php` and `config('keymaster.*')`, `KEYMASTER_*` environment variables, `keymaster:*` artisan commands and the database names.
+
 ## [Spreadsheet import] 2026-12-03
 
 - Teachers can create student logins from an Excel (.xlsx) or CSV file: the browser reads the first sheet (First name / Last name or Name, optional Username), the server checks every row (empty names, duplicates, invalid or taken usernames, plan room), the teacher removes or fixes rows, confirms school consent and gets login cards. Up to 200 rows per import.

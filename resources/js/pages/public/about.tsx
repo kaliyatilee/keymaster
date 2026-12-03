@@ -3,9 +3,9 @@ import ProsePage from '@/components/public/prose-page';
 export default function About() {
     return (
         <ProsePage
-            title="About KeyMaster"
-            description="KeyMaster helps people of all ages learn the keyboard and type faster and more accurately."
-            lead="KeyMaster helps people of all ages learn the keyboard properly, at home or at school."
+            title="About TypingLeague"
+            description="TypingLeague helps people of all ages learn the keyboard and type faster and more accurately."
+            lead="TypingLeague helps people of all ages learn the keyboard properly, at home or at school."
         >
             <section>
                 <h2>Why typing still matters</h2>
@@ -21,8 +21,9 @@ export default function About() {
                 <p>
                     Lessons build up one row of keys at a time, then move to
                     words, sentences, numbers and punctuation. Short daily
-                    practice works better than long, rare sessions, so KeyMaster
-                    is built around daily goals, streaks and challenges.
+                    practice works better than long, rare sessions, so
+                    TypingLeague is built around daily goals, streaks and
+                    challenges.
                 </p>
             </section>
             <section>

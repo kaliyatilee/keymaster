@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "keymaster/keymaster",
+    "name": "typingleague/typingleague",
     "type": "project",
-    "description": "KeyMaster: keyboard learning and typing competition platform.",
+    "description": "TypingLeague: keyboard learning and typing competition platform.",
     "keywords": [
         "typing",
         "education",

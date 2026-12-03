@@ -160,7 +160,7 @@ return [
     |
     */
 
-    // Email verification stays registered even when KeyMaster skips it
+    // Email verification stays registered even when TypingLeague skips it
     // (KEYMASTER_REQUIRE_EMAIL_VERIFICATION=false): the frontend's generated
     // route helpers import these routes, and this file is loaded before
     // config/keymaster.php, so it cannot read that setting anyway.

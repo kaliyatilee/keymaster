@@ -37,8 +37,9 @@ export default function ConsentShow({
                             <p className="mt-3 text-muted-foreground">
                                 {child.name} (username{' '}
                                 <strong>{child.username}</strong>) has signed up
-                                for KeyMaster, a website for learning to type,
-                                and gave your email as their parent or guardian.
+                                for TypingLeague, a website for learning to
+                                type, and gave your email as their parent or
+                                guardian.
                             </p>
                             <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                                 <li>

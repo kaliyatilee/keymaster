@@ -39,7 +39,7 @@ class PlanSeeder extends Seeder
             'key' => Plan::FREE_SCHOOL,
             'name' => 'School Free',
             'audience' => 'school',
-            'description' => 'Try KeyMaster with 2 teachers and 30 students.',
+            'description' => 'Try TypingLeague with 2 teachers and 30 students.',
             'is_free' => true,
             'limits' => ['max_classes' => null, 'max_students_per_class' => 30, 'max_students_total' => 30, 'max_teachers' => 2, 'managed_accounts' => true, 'ad_free' => true],
             'prices' => [],

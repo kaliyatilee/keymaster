@@ -28,7 +28,7 @@ class LevelsSeeder extends Seeder
         [12, 'Lightning Keys', 5000],
         [13, 'Typing Virtuoso', 6200],
         [14, 'Grandmaster', 7600],
-        [15, 'KeyMaster', 9200],
+        [15, 'Typing Legend', 9200],
     ];
 
     public function run(): void

@@ -107,7 +107,7 @@ export default function Pricing({
             <Head title="Pricing">
                 <meta
                     name="description"
-                    content="KeyMaster is free for learners. Plans for tutors and schools, paid monthly, every 3 months or yearly with PayPal or Paynow."
+                    content="TypingLeague is free for learners. Plans for tutors and schools, paid monthly, every 3 months or yearly with PayPal or Paynow."
                 />
             </Head>
             <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">

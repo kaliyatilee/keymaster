@@ -5,15 +5,15 @@ export default function Terms() {
     return (
         <ProsePage
             title="Terms and Conditions"
-            description="The rules for using KeyMaster."
+            description="The rules for using TypingLeague."
             lead={<LegalDraftNotice />}
         >
             <section>
-                <h2>Using KeyMaster</h2>
+                <h2>Using TypingLeague</h2>
                 <p>
-                    KeyMaster is a website for learning and practising typing.
-                    By creating an account you agree to use it fairly and to
-                    keep your password private.
+                    TypingLeague is a website for learning and practising
+                    typing. By creating an account you agree to use it fairly
+                    and to keep your password private.
                 </p>
             </section>
             <section>
