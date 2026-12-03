@@ -12,7 +12,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_a_genuine_attempt_is_scored_by_the_server_and_stored()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
         $events = $this->typeLog($session['text'], mistakes: [3]);
 
         $response = $this->submit($user, $session['id'], $events, [
@@ -38,7 +38,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_statistics_update_after_a_completed_valid_attempt()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'sentences']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'sentences']);
 
         $this->submit($user, $session['id'], $this->typeLog($session['text']))->assertOk();
 
@@ -54,7 +54,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_a_session_can_only_be_submitted_once()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
         $events = $this->typeLog($session['text']);
 
         $this->submit($user, $session['id'], $events)->assertOk();
@@ -67,7 +67,7 @@ class SubmitAttemptTest extends TypingTestCase
     {
         $owner = User::factory()->create();
         $other = User::factory()->create();
-        $session = $this->startSession($owner, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($owner, ['type' => 'practice', 'mode' => 'words']);
 
         $this->submit($other, $session['id'], $this->typeLog($session['text']))->assertForbidden();
         $this->assertSame(0, TypingAttempt::query()->count());
@@ -76,7 +76,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_expired_sessions_are_refused()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
 
         $this->travel(2)->hours();
 
@@ -86,7 +86,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_a_log_claiming_more_time_than_the_session_existed_is_rejected()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
         $events = $this->typeLog($session['text']);
 
         // Submit immediately: the log claims ~50 seconds of typing.
@@ -110,7 +110,7 @@ class SubmitAttemptTest extends TypingTestCase
             [[0, 'z']],                                        // unknown kind
             [['soon', 'c', 'a']],                              // non-integer time
         ] as $events) {
-            $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+            $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
 
             $this->submit($user, $session['id'], $events)->assertStatus(422);
         }
@@ -121,7 +121,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_an_empty_log_saves_nothing()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'words']);
 
         $this->submit($user, $session['id'], [])->assertOk()->assertJsonPath('status', 'empty');
         $this->assertSame(0, TypingAttempt::query()->count());
@@ -130,7 +130,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_scripted_typing_is_stored_as_flagged_and_does_not_count()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'paragraphs']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'paragraphs']);
 
         $this->submit($user, $session['id'], $this->typeLog($session['text'], gaps: [12]))
             ->assertOk()
@@ -146,7 +146,7 @@ class SubmitAttemptTest extends TypingTestCase
         $user = User::factory()->create();
         $lesson = Lesson::query()->where('slug', 'meet-the-home-row')->firstOrFail();
 
-        $session = $this->startSession($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
+        $session = $this->startTyping($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
         $this->submit($user, $session['id'], $this->typeLog($session['text']))
             ->assertOk()
             ->assertJsonPath('lesson.passed', true)
@@ -160,7 +160,7 @@ class SubmitAttemptTest extends TypingTestCase
         ]);
         $this->assertSame(1, $user->statistics()->firstOrFail()->lessons_completed);
 
-        $again = $this->startSession($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
+        $again = $this->startTyping($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
         $this->submit($user, $again['id'], $this->typeLog($again['text']))
             ->assertJsonPath('lesson.passedNow', false);
 
@@ -173,7 +173,7 @@ class SubmitAttemptTest extends TypingTestCase
         $user = User::factory()->create();
         $lesson = Lesson::query()->where('slug', 'meet-the-home-row')->firstOrFail();
 
-        $session = $this->startSession($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
+        $session = $this->startTyping($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
         $text = $session['text'];
         // About a third wrong: well below the 85% pass mark.
         $mistakes = range(0, mb_strlen($text) - 1, 3);
@@ -189,7 +189,7 @@ class SubmitAttemptTest extends TypingTestCase
     public function test_timed_tests_end_at_the_limit()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'test', 'duration' => 15]);
+        $session = $this->startTyping($user, ['type' => 'test', 'duration' => 15]);
 
         // Type for longer than 15 seconds; the server cuts off at exactly 15.
         $events = array_slice($this->typeLog($session['text']), 0, 100);

@@ -6,8 +6,8 @@ use App\Domain\Typing\Events\TypingAttemptRecorded;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Keeps the cached dashboard totals in user_statistics up to date with
- * single atomic UPDATEs (safe under concurrent submissions).
+ * Keeps the cached dashboard totals in user_statistics up to date with a
+ * single atomic, parameterised UPDATE (safe under concurrent submissions).
  *
  * Practice time counts every valid attempt. Speed and accuracy averages
  * only use completed attempts, so a quick abandoned try does not drag them
@@ -22,23 +22,34 @@ class UpdateUserStatistics
         }
 
         $result = $event->result;
-        $updates = [
-            'total_practice_ms' => DB::raw('total_practice_ms + '.(int) $result->elapsedMs),
-            'updated_at' => now(),
-        ];
+        $userId = $event->attempt->user_id;
 
-        if ($result->completed) {
-            $net = number_format($result->netWpm, 2, '.', '');
-            $accuracy = number_format($result->accuracy ?? 0.0, 2, '.', '');
+        if (! $result->completed) {
+            DB::update(
+                'UPDATE user_statistics SET total_practice_ms = total_practice_ms + ?, updated_at = ? WHERE user_id = ?',
+                [$result->elapsedMs, now(), $userId],
+            );
 
-            $updates += [
-                'attempts_count' => DB::raw('attempts_count + 1'),
-                'sum_net_wpm' => DB::raw("sum_net_wpm + {$net}"),
-                'sum_accuracy' => DB::raw("sum_accuracy + {$accuracy}"),
-                'best_net_wpm' => DB::raw("GREATEST(best_net_wpm, {$net})"),
-            ];
+            return;
         }
 
-        DB::table('user_statistics')->where('user_id', $event->attempt->user_id)->update($updates);
+        DB::update(
+            'UPDATE user_statistics SET
+                total_practice_ms = total_practice_ms + ?,
+                attempts_count = attempts_count + 1,
+                sum_net_wpm = sum_net_wpm + ?,
+                sum_accuracy = sum_accuracy + ?,
+                best_net_wpm = GREATEST(best_net_wpm, ?),
+                updated_at = ?
+             WHERE user_id = ?',
+            [
+                $result->elapsedMs,
+                $result->netWpm,
+                $result->accuracy ?? 0.0,
+                $result->netWpm,
+                now(),
+                $userId,
+            ],
+        );
     }
 }

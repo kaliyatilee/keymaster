@@ -10,7 +10,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-
 // Unused typing sessions are only tickets; remove them once expired.
 Schedule::call(function () {
     TypingSession::query()

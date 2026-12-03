@@ -4,7 +4,6 @@ namespace App\Domain\Typing\Actions;
 
 use App\Domain\Typing\AttemptOutcome;
 use App\Domain\Typing\AttemptValidator;
-use App\Domain\Typing\AttemptVerdict;
 use App\Domain\Typing\Events\TypingAttemptRecorded;
 use App\Domain\Typing\Exceptions\TypingSessionUnavailable;
 use App\Domain\Typing\Replay\InvalidLogException;

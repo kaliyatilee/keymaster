@@ -69,7 +69,7 @@ class CourseController extends Controller
                 'passingAccuracy' => $lesson->passingAccuracy(),
                 'targetWpm' => $lesson->target_wpm,
                 'timed' => $lesson->time_limit_seconds !== null,
-                'status' => $progress->get($lesson->id)?->status ?? 'not_started',
+                'status' => $progress->get($lesson->id)->status ?? 'not_started',
                 'bestWpm' => ($p = $progress->get($lesson->id)) !== null && $p->best_net_wpm !== null ? (float) $p->best_net_wpm : null,
             ]),
         ]);

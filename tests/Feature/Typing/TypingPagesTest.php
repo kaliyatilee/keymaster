@@ -68,7 +68,7 @@ class TypingPagesTest extends TypingTestCase
     public function test_history_and_dashboard_show_saved_attempts()
     {
         $user = User::factory()->create();
-        $session = $this->startSession($user, ['type' => 'practice', 'mode' => 'numbers']);
+        $session = $this->startTyping($user, ['type' => 'practice', 'mode' => 'numbers']);
         $this->submit($user, $session['id'], $this->typeLog($session['text']));
 
         $this->actingAs($user)->get(route('history'))
@@ -86,7 +86,7 @@ class TypingPagesTest extends TypingTestCase
     {
         $user = User::factory()->create();
         $other = User::factory()->create();
-        $session = $this->startSession($other, ['type' => 'practice', 'mode' => 'words']);
+        $session = $this->startTyping($other, ['type' => 'practice', 'mode' => 'words']);
         $this->submit($other, $session['id'], $this->typeLog($session['text']));
 
         $this->actingAs($user)->get(route('history'))

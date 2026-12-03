@@ -17,7 +17,7 @@ final class LogReplayer
 
     private int $cursor = 0;
 
-    /** @var list<string> 'correct'|'incorrect' per typed position */
+    /** @var array<int, string> 'correct'|'incorrect' per typed position */
     private array $charStates = [];
 
     private int $charsTyped = 0;

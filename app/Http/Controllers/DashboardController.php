@@ -87,13 +87,13 @@ class DashboardController extends Controller
             ->get()
             ->keyBy('id');
 
-        return $attempts->map(fn (TypingAttempt $attempt) => TypingPresenter::attempt(
+        return array_values($attempts->map(fn (TypingAttempt $attempt) => TypingPresenter::attempt(
             $attempt,
             TypingPresenter::label(
                 $attempt->session->mode,
                 $attempt->context_type === 'lesson' ? $lessons->get((int) $attempt->context_id) : null,
             ),
-        ))->values()->all();
+        ))->all());
     }
 
     /**

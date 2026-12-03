@@ -13,7 +13,7 @@ class TypingSessionTest extends TypingTestCase
         $user = User::factory()->create();
 
         foreach (['home_row', 'top_row', 'bottom_row', 'words', 'sentences', 'paragraphs', 'numbers', 'punctuation'] as $mode) {
-            $session = $this->startSession($user, ['type' => 'practice', 'mode' => $mode]);
+            $session = $this->startTyping($user, ['type' => 'practice', 'mode' => $mode]);
 
             $this->assertNotSame('', $session['text'], $mode);
             $this->assertSame(['backspace' => 'allowed', 'timeLimitMs' => null, 'allowPause' => true], $session['rules']);
@@ -28,7 +28,7 @@ class TypingSessionTest extends TypingTestCase
     {
         $user = User::factory()->create();
 
-        $session = $this->startSession($user, ['type' => 'test', 'duration' => 60]);
+        $session = $this->startTyping($user, ['type' => 'test', 'duration' => 60]);
 
         $this->assertSame(60000, $session['rules']['timeLimitMs']);
         $this->assertFalse($session['rules']['allowPause']);
@@ -50,7 +50,7 @@ class TypingSessionTest extends TypingTestCase
         $user = User::factory()->create();
         $lesson = Lesson::query()->where('slug', 'accuracy-challenge')->firstOrFail();
 
-        $session = $this->startSession($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
+        $session = $this->startTyping($user, ['type' => 'lesson', 'lesson_id' => $lesson->id]);
 
         $this->assertSame($lesson->currentContent->body, $session['text']);
         $this->assertSame('blocked', $session['rules']['backspace']);
@@ -70,7 +70,7 @@ class TypingSessionTest extends TypingTestCase
     {
         $user = User::factory()->create();
 
-        $session = $this->startSession($user, ['type' => 'custom', 'text' => "  My  speech\u{2019}s opening line, typed twice.  "]);
+        $session = $this->startTyping($user, ['type' => 'custom', 'text' => "  My  speech\u{2019}s opening line, typed twice.  "]);
 
         $this->assertSame("My speech's opening line, typed twice.", $session['text']);
         $this->assertDatabaseHas('text_passages', ['source' => 'user', 'owner_id' => $user->id]);

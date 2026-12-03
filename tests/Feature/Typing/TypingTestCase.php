@@ -20,7 +20,7 @@ abstract class TypingTestCase extends TestCase
      * @param  array<string, mixed>  $request
      * @return array{id: string, text: string, rules: array<string, mixed>}
      */
-    protected function startSession(User $user, array $request): array
+    protected function startTyping(User $user, array $request): array
     {
         $response = $this->actingAs($user)->postJson(route('typing-sessions.store'), $request)->assertCreated();
 
