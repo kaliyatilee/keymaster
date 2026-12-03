@@ -2,6 +2,7 @@
 
 namespace App\Domain\Typing\Events;
 
+use App\Domain\Gamification\RewardSummary;
 use App\Domain\Typing\AttemptVerdict;
 use App\Domain\Typing\Replay\ReplayResult;
 use App\Models\TypingAttempt;
@@ -15,12 +16,17 @@ use App\Models\TypingSession;
  */
 class TypingAttemptRecorded
 {
+    /** What the attempt earned (XP, level, achievements, streak, rank). */
+    public RewardSummary $rewards;
+
     public function __construct(
         public TypingAttempt $attempt,
         public TypingSession $session,
         public ReplayResult $result,
         public AttemptVerdict $verdict,
-    ) {}
+    ) {
+        $this->rewards = new RewardSummary;
+    }
 
     /**
      * Counts towards statistics and progress: validated, long enough to

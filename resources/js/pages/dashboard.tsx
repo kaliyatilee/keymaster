@@ -12,7 +12,13 @@ import { StatCard } from '@/components/dashboard/stat-card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { formatTime } from '@/features/typing/ui/stats-bar';
-import { dashboard, history, practice } from '@/routes';
+import { achievementIcon } from '@/lib/achievement-icons';
+import {
+    achievements as achievementsRoute,
+    dashboard,
+    history,
+    practice,
+} from '@/routes';
 
 type Props = {
     stats: {
@@ -29,7 +35,21 @@ type Props = {
     };
     dailyGoalMinutes: number;
     todayMinutes: number;
-    streak: number;
+    streak: { current: number; longest: number; practisedToday: boolean };
+    achievements: {
+        unlocked: number;
+        total: number;
+        recent: { name: string; icon: string; unlockedAt: string }[];
+    };
+    weeklyRank: number | null;
+    dailyChallenge: {
+        slug: string;
+        title: string;
+        durationSeconds: number;
+        xpReward: number;
+        qualified: boolean;
+        url: string;
+    } | null;
     recentAttempts: {
         id: number;
         label: string;
@@ -61,6 +81,9 @@ export default function Dashboard({
     dailyGoalMinutes,
     todayMinutes,
     streak,
+    achievements,
+    weeklyRank,
+    dailyChallenge,
     recentAttempts,
     nextLesson,
 }: Props) {
@@ -128,7 +151,14 @@ export default function Dashboard({
                         icon={Flame}
                         tone="xp"
                         label="Current streak"
-                        value={`${streak} ${streak === 1 ? 'day' : 'days'}`}
+                        value={`${streak.current} ${streak.current === 1 ? 'day' : 'days'}`}
+                        hint={
+                            streak.practisedToday
+                                ? 'Goal met today'
+                                : streak.current > 0
+                                  ? "Meet today's goal to keep it going"
+                                  : `Longest: ${streak.longest} days`
+                        }
                     />
                     <StatCard
                         icon={Gauge}
@@ -256,18 +286,85 @@ export default function Dashboard({
                             </ul>
                         )}
                     </div>
-                    <div className="rounded-2xl border border-border bg-card p-6">
-                        <h2 className="flex items-center gap-2 font-semibold">
-                            <Award
-                                className="size-5 text-xp"
-                                aria-hidden="true"
-                            />
-                            Achievements
-                        </h2>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            Badges such as First Lesson, First 20 WPM and
-                            Seven-Day Streak arrive in the next release.
-                        </p>
+                    <div className="space-y-4">
+                        {dailyChallenge && (
+                            <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
+                                <h2 className="flex items-center gap-2 font-semibold">
+                                    <Flame
+                                        className="size-5 text-xp"
+                                        aria-hidden="true"
+                                    />
+                                    Today's challenge
+                                </h2>
+                                <p className="mt-2 text-sm">
+                                    {dailyChallenge.title}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    {dailyChallenge.durationSeconds} seconds ·{' '}
+                                    {dailyChallenge.xpReward} XP
+                                    {weeklyRank !== null &&
+                                        ` · You are #${weeklyRank} this week`}
+                                </p>
+                                <Button
+                                    asChild
+                                    size="sm"
+                                    className="mt-3"
+                                    variant={
+                                        dailyChallenge.qualified
+                                            ? 'outline'
+                                            : 'default'
+                                    }
+                                >
+                                    <Link href={dailyChallenge.url}>
+                                        {dailyChallenge.qualified
+                                            ? 'Improve your score'
+                                            : 'Take the challenge'}
+                                    </Link>
+                                </Button>
+                            </div>
+                        )}
+                        <div className="rounded-2xl border border-border bg-card p-6">
+                            <div className="flex items-center justify-between">
+                                <h2 className="flex items-center gap-2 font-semibold">
+                                    <Award
+                                        className="size-5 text-xp"
+                                        aria-hidden="true"
+                                    />
+                                    Achievements
+                                </h2>
+                                <Link
+                                    href={achievementsRoute()}
+                                    className="text-sm font-medium text-primary hover:underline"
+                                >
+                                    {achievements.unlocked}/{achievements.total}
+                                </Link>
+                            </div>
+                            {achievements.recent.length === 0 ? (
+                                <p className="mt-2 text-sm text-muted-foreground">
+                                    Pass your first lesson to unlock your first
+                                    badge.
+                                </p>
+                            ) : (
+                                <ul className="mt-3 space-y-2">
+                                    {achievements.recent.map((a) => {
+                                        const Icon = achievementIcon(a.icon);
+
+                                        return (
+                                            <li
+                                                key={a.name}
+                                                className="flex items-center gap-2 text-sm"
+                                            >
+                                                <Icon
+                                                    className="size-4 text-xp"
+                                                    aria-hidden="true"
+                                                />
+                                                {a.name}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            )}
+                        </div>
                     </div>
                 </section>
             </div>

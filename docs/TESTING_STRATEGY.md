@@ -19,6 +19,11 @@ All PHP tests run on **MySQL** (`keymaster_test`) because constraints and grants
 | Sessions               | `Typing/TypingSessionTest`: all modes, tests, lessons, custom text, validation, guests and pending children                                                                               | Feature              |
 | Submissions            | `Typing/SubmitAttemptTest`: server scoring, ignored client numbers, single use, ownership, expiry, forged timing, malformed logs, flagged bots, statistics, lesson pass/fail, time limits | Feature              |
 | Pages                  | `Typing/TypingPagesTest`: practice, courses, lessons, guest test, history, dashboard, catalog versioning                                                                                  | Feature              |
+| XP and levels          | `Gamification/XpAndLevelsTest`: idempotency, daily caps, inactive rules, level-ups, practice and lesson XP                                                                                | Feature              |
+| Streaks                | `Gamification/StreaksTest`: daily goal, consecutive days, gaps, timezones, dashboard                                                                                                      | Feature              |
+| Achievements           | `Gamification/AchievementsTest`: unlock once with XP, accuracy conditions, page                                                                                                           | Feature              |
+| Challenges             | `Gamification/ChallengesTest`: generation, identical text, XP once, qualification, closed challenges, pages                                                                               | Feature              |
+| Leaderboards           | `Gamification/LeaderboardsTest`: eligibility, better-only updates, tie-breaks, privacy, pages                                                                                             | Feature              |
 
 Playwright end-to-end tests are planned for Phase 8.
 

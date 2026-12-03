@@ -18,7 +18,7 @@ import TypingPreview from '@/components/public/typing-preview';
 import { Button } from '@/components/ui/button';
 import PublicLayout from '@/layouts/public-layout';
 import { register } from '@/routes';
-import { courses, typingTest } from '@/routes/pages';
+import { courses, leaderboard, typingTest } from '@/routes/pages';
 
 const steps = [
     {
@@ -157,7 +157,19 @@ const faqs = [
     },
 ];
 
-export default function Welcome() {
+type TopTypist = {
+    rank: number;
+    userId: number;
+    username: string;
+    score: number;
+    accuracy: number;
+};
+
+export default function Welcome({
+    topTypists = [],
+}: {
+    topTypists?: TopTypist[];
+}) {
     return (
         <PublicLayout>
             <Head title="Learn to type faster and more accurately">
@@ -361,7 +373,27 @@ export default function Welcome() {
                         <Trophy className="size-6 text-xp" aria-hidden="true" />
                         Fair leaderboards
                     </h2>
-                    <p className="mt-2 text-sm text-muted-foreground">
+                    {topTypists.length > 0 && (
+                        <ol className="mt-5 divide-y divide-border rounded-xl border border-border">
+                            {topTypists.map((row) => (
+                                <li
+                                    key={row.userId}
+                                    className="flex items-center justify-between px-4 py-2 text-sm"
+                                >
+                                    <span>
+                                        <span className="mr-3 font-semibold tabular-nums">
+                                            {row.rank}
+                                        </span>
+                                        {row.username}
+                                    </span>
+                                    <span className="font-semibold tabular-nums">
+                                        {row.score} WPM
+                                    </span>
+                                </li>
+                            ))}
+                        </ol>
+                    )}
+                    <p className="mt-4 text-sm text-muted-foreground">
                         Daily, weekly, monthly, all-time and class rankings
                         follow the same rules:
                     </p>
@@ -375,6 +407,12 @@ export default function Welcome() {
                             </li>
                         ))}
                     </ol>
+                    <Link
+                        href={leaderboard()}
+                        className="mt-5 inline-block text-sm font-medium text-primary hover:underline"
+                    >
+                        See the full leaderboard
+                    </Link>
                 </div>
             </section>
 

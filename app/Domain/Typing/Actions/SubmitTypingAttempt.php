@@ -94,9 +94,10 @@ class SubmitTypingAttempt
                 'log_gz' => gzencode(json_encode($events, JSON_THROW_ON_ERROR), 6),
             ])->save();
 
-            event(new TypingAttemptRecorded($attempt, $locked, $result, $verdict));
+            $recorded = new TypingAttemptRecorded($attempt, $locked, $result, $verdict);
+            event($recorded);
 
-            return AttemptOutcome::recorded($attempt, $result, $verdict);
+            return AttemptOutcome::recorded($attempt, $result, $verdict, $recorded->rewards);
         });
     }
 }

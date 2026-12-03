@@ -2,7 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Challenges\ChallengeScheduler;
+use App\Domain\Leaderboards\LeaderboardQuery;
+use App\Domain\Leaderboards\PeriodKey;
 use App\Domain\Typing\TypingPresenter;
+use App\Models\Achievement;
+use App\Models\Leaderboard;
+use App\Models\UserStreak;
+use Illuminate\Support\Facades\DB;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
 use App\Models\Level;
@@ -15,7 +22,7 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(Request $request): Response|RedirectResponse
+    public function __invoke(Request $request, ChallengeScheduler $challenges, LeaderboardQuery $leaderboards): Response|RedirectResponse
     {
         /** @var User $user */
         $user = $request->user();
@@ -49,9 +56,80 @@ class DashboardController extends Controller
             'todayMinutes' => $this->minutesToday($user),
             'recentAttempts' => $this->recentAttempts($user),
             'nextLesson' => $this->nextLesson($user),
-            // Streaks, challenges and leaderboards arrive in Phase 4.
-            'streak' => 0,
+            'streak' => $this->streak($user),
+            'achievements' => $this->achievements($user),
+            'weeklyRank' => $this->weeklyRank($user, $leaderboards),
+            'dailyChallenge' => $this->dailyChallenge($user, $challenges),
         ]);
+    }
+
+    /**
+     * @return array{current: int, longest: int, practisedToday: bool}
+     */
+    private function streak(User $user): array
+    {
+        $streak = UserStreak::query()->find($user->id);
+        $today = now($user->timezone)->toDateString();
+
+        return [
+            'current' => $streak?->activeLength($user->timezone) ?? 0,
+            'longest' => $streak !== null ? $streak->longest_length : 0,
+            'practisedToday' => $streak?->last_practice_date?->toDateString() === $today,
+        ];
+    }
+
+    /**
+     * @return array{unlocked: int, total: int, recent: list<array{name: string, icon: string, unlockedAt: string}>}
+     */
+    private function achievements(User $user): array
+    {
+        $recent = DB::table('user_achievements as ua')
+            ->join('achievements as a', 'a.id', '=', 'ua.achievement_id')
+            ->where('ua.user_id', $user->id)
+            ->orderByDesc('ua.unlocked_at')
+            ->limit(3)
+            ->get(['a.name', 'a.icon', 'ua.unlocked_at'])
+            ->map(fn (object $row) => ['name' => (string) $row->name, 'icon' => (string) $row->icon, 'unlockedAt' => (string) $row->unlocked_at])
+            ->values()
+            ->all();
+
+        return [
+            'unlocked' => DB::table('user_achievements')->where('user_id', $user->id)->count(),
+            'total' => Achievement::query()->where('is_active', true)->count(),
+            'recent' => $recent,
+        ];
+    }
+
+    private function weeklyRank(User $user, LeaderboardQuery $leaderboards): ?int
+    {
+        $board = Leaderboard::query()->where('key', 'global_weekly')->first();
+
+        return $board === null ? null : $leaderboards->rankOf($board, 0, PeriodKey::current('weekly'), $user->id);
+    }
+
+    /**
+     * @return array{slug: string, title: string, durationSeconds: int, xpReward: int, qualified: bool, url: string}|null
+     */
+    private function dailyChallenge(User $user, ChallengeScheduler $challenges): ?array
+    {
+        try {
+            $daily = $challenges->ensureCurrent()[0];
+        } catch (\RuntimeException) {
+            return null;
+        }
+
+        return [
+            'slug' => $daily->slug,
+            'title' => $daily->title,
+            'durationSeconds' => $daily->duration_seconds,
+            'xpReward' => $daily->xp_reward,
+            'qualified' => DB::table('challenge_attempts')
+                ->where('challenge_id', $daily->id)
+                ->where('user_id', $user->id)
+                ->where('qualified', true)
+                ->exists(),
+            'url' => route('challenges.show', $daily, absolute: false),
+        ];
     }
 
     /**

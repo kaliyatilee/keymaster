@@ -1,5 +1,19 @@
 # Changelog
 
+## [Phase 4 – Gamification] 2026-12-03
+
+### Added
+
+- XP ledger (idempotent, capped per local day), configurable XP rules, levels with level-up detection.
+- Achievements (data-driven criteria), daily practice tracking and timezone-aware streaks with milestone XP.
+- Automatic daily, weekly and monthly challenges with identical text for all; challenge leaderboard.
+- Global leaderboards (today, week, month, all time) for verified timed tests and challenges at 90%+ accuracy; ties by accuracy then time; hidden users and minors excluded by default.
+- Rewards on the results screen; Challenges, Leaderboard and Achievements pages; dashboard streak, rank, achievements and daily challenge; live top 5 on the landing page.
+
+### Changed
+
+- `user_achievements` and `challenge_attempts` are append-only for the runtime database account.
+
 ## [Phase 3 – Core typing experience] 2026-12-03
 
 ### Added

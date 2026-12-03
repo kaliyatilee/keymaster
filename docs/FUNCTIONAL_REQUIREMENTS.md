@@ -9,7 +9,7 @@ Status key: ✅ built · 🟡 partial · ⏳ planned (phase)
 | Landing page: hero, value proposition, Start Practising CTA, How It Works, courses, features, statistics showcase ("What we measure"), leaderboard preview ("Fair leaderboards" rules), classroom features, FAQ, footer | ✅                                                     |
 | About, Privacy Policy, Terms pages                                                                                                                                                                                      | ✅ (legal pages marked as drafts pending legal review) |
 | Courses and Typing Test public pages                                                                                                                                                                                    | ✅                                                     |
-| Leaderboard public page                                                                                                                                                                                                 | ⏳ Phase 4                                             |
+| Leaderboard public page                                                                                                                                                                                                 | ✅                                                     |
 | Login, Registration                                                                                                                                                                                                     | ✅                                                     |
 | SEO: server-rendered titles and meta descriptions                                                                                                                                                                       | 🟡 meta tags done; Inertia SSR enabled at deployment   |
 
@@ -63,6 +63,33 @@ Status key: ✅ built · 🟡 partial · ⏳ planned (phase)
 | Reusable lesson player; completion and progress tracking                                                              | ✅                       |
 | Admin management of content                                                                                           | ⏳ Phase 6               |
 
-## F–M. Gamification, challenges, leaderboards, profiles, classrooms, notifications, admin portal, monetisation
+## F. Gamification
 
-Planned for Phases 4–7.
+| Requirement                                                                                                                  | Status                                       |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| XP for qualifying activities with configurable rules                                                                         | ✅ `xp_rules`, daily caps                    |
+| Configurable levels                                                                                                          | ✅ `levels` (15 seeded)                      |
+| Achievements: First Lesson, First 10/20 WPM, 95% Accuracy, Perfect Lesson, Seven-Day Streak, 100 Lessons, Competition Winner | ✅ (Competition Winner activates in Phase 5) |
+| Streaks using the user's timezone, no duplicate rewards                                                                      | ✅                                           |
+| XP history auditable; users cannot change their balance                                                                      | ✅ append-only ledger + DB grants            |
+
+## G. Daily challenges
+
+| Requirement                                                                                      | Status                     |
+| ------------------------------------------------------------------------------------------------ | -------------------------- |
+| Title, description, content, difficulty, duration, minimum accuracy, XP, active and expiry dates | ✅                         |
+| Identical content and rules for every participant                                                | ✅                         |
+| Daily, weekly and monthly categories                                                             | ✅ generated automatically |
+| Repeat submissions cannot repeat rewards                                                         | ✅                         |
+
+## H. Leaderboards
+
+| Requirement                                                              | Status     |
+| ------------------------------------------------------------------------ | ---------- |
+| Daily, weekly, monthly, global and challenge boards                      | ✅         |
+| Class leaderboard                                                        | ⏳ Phase 5 |
+| Validated attempts only; pagination; no private data; defined tie-breaks | ✅         |
+
+## I–M. Profiles, classrooms, notifications, admin portal, monetisation
+
+Planned for Phases 5–7.

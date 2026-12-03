@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Domain\Leaderboards\LeaderboardQuery;
+use App\Domain\Leaderboards\PeriodKey;
 use App\Http\Controllers\Controller;
+use App\Models\Leaderboard;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -11,9 +14,15 @@ use Inertia\Response;
  */
 class PageController extends Controller
 {
-    public function home(): Response
+    public function home(LeaderboardQuery $leaderboards): Response
     {
-        return Inertia::render('welcome');
+        $board = Leaderboard::query()->where('key', 'global_weekly')->where('is_active', true)->first();
+
+        return Inertia::render('welcome', [
+            'topTypists' => $board === null
+                ? []
+                : array_slice($leaderboards->page($board, 0, PeriodKey::current('weekly'))['rows'], 0, 5),
+        ]);
     }
 
     public function about(): Response
@@ -29,15 +38,5 @@ class PageController extends Controller
     public function terms(): Response
     {
         return Inertia::render('public/terms');
-    }
-
-    public function leaderboard(): Response
-    {
-        return $this->upcoming('Leaderboard', 4, 'Daily, weekly, monthly and all-time rankings built only from verified typing results.');
-    }
-
-    private function upcoming(string $title, int $phase, string $description): Response
-    {
-        return Inertia::render('public/upcoming', compact('title', 'phase', 'description'));
     }
 }

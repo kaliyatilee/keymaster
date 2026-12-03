@@ -63,6 +63,8 @@ return [
             'typing_attempts',
             'attempt_moderations',
             'audit_logs',
+            'user_achievements',
+            'challenge_attempts',
         ],
 
         // Rows may be removed for data retention but never changed.

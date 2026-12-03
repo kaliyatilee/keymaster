@@ -6,6 +6,7 @@ use App\Domain\Content\PracticeTextGenerator;
 use App\Domain\Content\TextNormaliser;
 use App\Domain\Typing\Replay\TypingRules;
 use App\Domain\Typing\TypingTestTextBuilder;
+use App\Models\Challenge;
 use App\Models\Lesson;
 use App\Models\TextPassage;
 use App\Models\TypingSession;
@@ -71,6 +72,29 @@ class StartTypingSession
             contentId: $content->id,
             body: $content->body,
             rules: $lesson->typingRules(),
+        );
+    }
+
+    /**
+     * Every participant gets the challenge's passage and rules unchanged.
+     */
+    public function forChallenge(User $user, Challenge $challenge): TypingSession
+    {
+        if (! $challenge->isOpen()) {
+            throw new InvalidArgumentException('This challenge is not open.');
+        }
+
+        $passage = $challenge->passage()->firstOrFail();
+
+        return $this->create(
+            user: $user,
+            contextType: 'challenge',
+            contextId: $challenge->id,
+            mode: 'challenge_'.$challenge->category,
+            contentType: 'text_passage',
+            contentId: $passage->id,
+            body: $passage->body,
+            rules: $challenge->typingRules(),
         );
     }
 

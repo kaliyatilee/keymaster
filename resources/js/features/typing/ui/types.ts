@@ -4,7 +4,23 @@ export type SessionRequest =
     | { type: 'practice'; mode: string }
     | { type: 'test'; duration: number }
     | { type: 'lesson'; lesson_id: number }
-    | { type: 'custom'; text: string };
+    | { type: 'custom'; text: string }
+    | { type: 'challenge'; challenge: string };
+
+export type Rewards = {
+    xp: { key: string; label: string; amount: number }[];
+    totalXp: number;
+    levelUp: { number: number; name: string } | null;
+    achievements: {
+        key: string;
+        name: string;
+        description: string;
+        icon: string;
+    }[];
+    streak: { current: number; extended: boolean } | null;
+    dailyGoalMet: boolean;
+    leaderboard: { board: string; rank: number } | null;
+};
 
 export type IssuedSession = {
     id: string;
@@ -42,6 +58,7 @@ export type SubmitResponse =
               targetWpm: number;
               nextLessonUrl: string | null;
           } | null;
+          rewards: Rewards | null;
       }
     | {
           status: 'rejected' | 'empty' | 'unavailable';

@@ -8,6 +8,7 @@ import {
     XCircle,
 } from 'lucide-react';
 import type { ReplayResult } from '../engine';
+import { RewardsPanel } from './rewards-panel';
 import { formatTime } from './stats-bar';
 import type { SubmitResponse } from './types';
 import { Button } from '@/components/ui/button';
@@ -57,6 +58,8 @@ export function ResultsPanel({
 
     return (
         <section aria-live="polite" className="space-y-6">
+            {saved?.rewards && <RewardsPanel rewards={saved.rewards} />}
+
             {saved?.personalBest && (
                 <p className="flex items-center gap-2 rounded-xl bg-xp/15 px-4 py-3 text-sm font-medium text-xp-foreground dark:text-xp">
                     <Sparkles className="size-4" aria-hidden="true" />

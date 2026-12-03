@@ -44,9 +44,22 @@ Append-only tables (runtime account has `SELECT, INSERT` only): `xp_transactions
 
 Framework tables: `sessions`, `password_reset_tokens`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `passkeys`.
 
+### Gamification (Phase 4)
+
+| Table                 | Key columns                                                                                                                                                     | Constraints                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `xp_rules`            | `key` (unique), `description`, `xp_amount`, `daily_cap`, `is_active`                                                                                            |                                                                                              |
+| `achievements`        | `key` (unique), `name`, `description`, `icon`, `criteria` JSON, `xp_reward`, `is_secret`, `is_active`, `sort_order`                                             |                                                                                              |
+| `user_achievements`   | `user_id`, `achievement_id`, `source_attempt_id`, `unlocked_at`                                                                                                 | unique (`user_id`, `achievement_id`); append-only                                            |
+| `user_streaks`        | PK `user_id`, `current_length`, `longest_length`, `last_practice_date`, `current_started_on`                                                                    |                                                                                              |
+| `practice_days`       | PK (`user_id`, `local_date`), `practice_ms`, `qualified`                                                                                                        | one row per local day                                                                        |
+| `challenges`          | `slug` (unique, e.g. `daily-2026-12-03`), `category`, `text_passage_id`, `duration_seconds`, `min_accuracy`, `xp_reward`, `active_from`, `expires_at`, `status` | CHECK window and accuracy                                                                    |
+| `challenge_attempts`  | `challenge_id`, `user_id`, `typing_attempt_id` (unique), `qualified`                                                                                            | append-only                                                                                  |
+| `leaderboards`        | `key`, `title`, `scope`, `period`, `metric`, `min_accuracy`, `eligible_contexts` JSON                                                                           |                                                                                              |
+| `leaderboard_entries` | `leaderboard_id`, `scope_id`, `period_key`, `user_id`, `score`, `accuracy`, `achieved_at` (ms), `typing_attempt_id`                                             | unique per user per board/period; ranking index (score DESC, accuracy DESC, achieved_at ASC) |
+
 ## Planned
 
-Phase 4: `xp_rules`, `achievements`, `user_achievements`, `user_streaks`, `practice_days`, `challenges`, `challenge_attempts`, `leaderboards`, `leaderboard_entries`.
 Phase 5: `classes`, `class_members`, `assignments`, `assignment_submissions`, `competitions`, `competition_participants`, `announcements`.
 Phase 5–7: `notification_preferences` (+ Laravel `notifications`), `plans`, `subscriptions`, `ad_placements`.
 Full column lists are in the Phase 1 proposal.

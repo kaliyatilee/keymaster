@@ -14,7 +14,6 @@ class ComingSoonController extends Controller
 {
     /** @var array<string, array{title: string, phase: int, description: string}> */
     private const FEATURES = [
-        'challenges' => ['title' => 'Challenges', 'phase' => 4, 'description' => 'Daily, weekly and monthly challenges where everyone types the same text under the same rules.'],
         'student-classes' => ['title' => 'My Classes', 'phase' => 5, 'description' => 'Join a class with a code from your teacher and see your assignments and class leaderboard.'],
         'teacher-classes' => ['title' => 'My Classes', 'phase' => 5, 'description' => 'Create classes, share join codes and manage enrolled students.'],
         'teacher-students' => ['title' => 'Students', 'phase' => 5, 'description' => 'Progress, trends and weakest keys for each student in your classes.'],

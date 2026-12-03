@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Challenges\ChallengeScheduler;
 use App\Models\TypingAttemptLog;
 use App\Models\TypingSession;
 use Illuminate\Foundation\Inspiring;
@@ -22,3 +23,9 @@ Schedule::call(function () {
 Schedule::call(function () {
     TypingAttemptLog::query()->where('created_at', '<', now()->subDays(90))->delete();
 })->daily()->name('typing:prune-keystroke-logs')->withoutOverlapping();
+
+// Make sure today's, this week's and this month's challenges exist.
+Schedule::call(fn () => app(ChallengeScheduler::class)->ensureCurrent())
+    ->hourly()
+    ->name('challenges:ensure-current')
+    ->withoutOverlapping();

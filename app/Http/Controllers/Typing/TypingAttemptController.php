@@ -96,6 +96,7 @@ class TypingAttemptController extends Controller
                 && (float) $attempt->net_wpm > 0
                 && (float) $attempt->net_wpm >= (float) $stats->best_net_wpm,
             'lesson' => $lesson,
+            'rewards' => $outcome->rewards?->toArray(),
         ]);
     }
 }

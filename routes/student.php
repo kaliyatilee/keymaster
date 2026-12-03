@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ComingSoonController;
+use App\Http\Controllers\Gamification\AchievementController;
+use App\Http\Controllers\Gamification\ChallengeController;
 use App\Http\Controllers\Typing\AttemptHistoryController;
 use App\Http\Controllers\Typing\LessonController;
 use App\Http\Controllers\Typing\PracticeController;
@@ -41,8 +43,9 @@ Route::middleware(['auth', 'verified', 'can:practice.use'])->group(function () {
         ->middleware('throttle:60,1')
         ->name('typing-sessions.attempt');
 
-    Route::get('challenges', ComingSoonController::class)
-        ->defaults('feature', 'challenges')->name('challenges');
+    Route::get('challenges', [ChallengeController::class, 'index'])->name('challenges');
+    Route::get('challenges/{challenge}', [ChallengeController::class, 'show'])->name('challenges.show');
+    Route::get('achievements', [AchievementController::class, 'index'])->name('achievements');
     Route::get('classes', ComingSoonController::class)
         ->defaults('feature', 'student-classes')->name('classes');
 });

@@ -15,6 +15,7 @@ class ReferenceDataSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             LevelsSeeder::class,
             CourseCatalogSeeder::class,
+            GamificationSeeder::class,
         ]);
     }
 }

@@ -1,15 +1,15 @@
 # Implementation Roadmap and Checklist
 
-| Phase | Scope                                                                                                 | Status                 |
-| ----- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17 |
-| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete            |
-| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
-| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ⏳                     |
-| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                     |
-| 6     | Admin portal                                                                                          | ⏳                     |
-| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
-| 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
+| Phase | Scope                                                                                                 | Status                        |
+| ----- | ----------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17        |
+| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete                   |
+| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete                   |
+| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | 🟡 Code complete; awaiting CI |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                            |
+| 6     | Admin portal                                                                                          | ⏳                            |
+| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                            |
+| 8     | QA, accessibility, performance, deployment                                                            | ⏳                            |
 
 ## Phase 2 checklist
 
@@ -51,9 +51,23 @@
 - [x] Vitest (35 tests) and PHPUnit tests for sessions, submissions, forgery, progress and pages
 - [x] CI green on GitHub
 
+## Phase 4 checklist
+
+- [x] Append-only, idempotent XP ledger with configurable rules and per-day caps (user timezone)
+- [x] Levels recalculated on every award; level-ups reported on the results screen
+- [x] Data-driven achievements (13 seeded, incl. all from the brief); unlocked once, XP paid once
+- [x] Daily practice and streaks in the learner's timezone; milestone XP at 3, 7, 14, 30 days
+- [x] Daily, weekly and monthly challenges generated automatically (UTC); identical text and rules for all; XP once
+- [x] Leaderboards: today, this week, this month, all time, per challenge; eligibility, privacy and tie-break rules
+- [x] Rewards panel on results; challenges, leaderboard and achievements pages; live dashboard and landing preview
+- [x] Tests for XP idempotency and caps, levels, streaks (incl. timezones), achievements, challenges and ranking
+- [ ] CI green on GitHub
+
 ## Known gaps carried forward
 
-- Leaderboard public page is a placeholder until Phase 4.
+- Class leaderboards and the Competition Winner achievement arrive with classrooms in Phase 5.
+- Flagged attempts earn nothing until the admin moderation queue (Phase 6) can uphold them.
+- Notifications for unlocks and level-ups arrive with the notification centre (Module K).
 - "Individual keys" and "finger placement" are taught inside lessons, not yet separate free-practice modes.
 - Playwright end-to-end tests start in Phase 8 (the engine is covered by Vitest).
 - Dashboard streak is fixed at 0 until Phase 4.

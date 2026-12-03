@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Domain\Gamification\ApplyGamification;
 use App\Domain\Identity\Listeners\AutoApproveTeacherByDomain;
 use App\Domain\Identity\Listeners\RecordLastLogin;
 use App\Domain\Typing\Events\TypingAttemptRecorded;
@@ -57,6 +58,8 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Verified::class, AutoApproveTeacherByDomain::class);
         Event::listen(TypingAttemptRecorded::class, UpdateLessonProgress::class);
         Event::listen(TypingAttemptRecorded::class, UpdateUserStatistics::class);
+        // Must run after progress and statistics: it reads both.
+        Event::listen(TypingAttemptRecorded::class, ApplyGamification::class);
     }
 
     /**

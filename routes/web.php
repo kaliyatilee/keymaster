@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\ParentalConsentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Gamification\LeaderboardController;
 use App\Http\Controllers\Public\PageController;
 use App\Http\Controllers\Typing\CourseController;
 use App\Http\Controllers\Typing\TypingTestController;
@@ -19,7 +20,7 @@ Route::name('pages.')->group(function () {
     Route::get('about', [PageController::class, 'about'])->name('about');
     Route::get('courses', [CourseController::class, 'index'])->name('courses');
     Route::get('typing-test', TypingTestController::class)->name('typing-test');
-    Route::get('leaderboard', [PageController::class, 'leaderboard'])->name('leaderboard');
+    Route::get('leaderboard', LeaderboardController::class)->name('leaderboard');
     Route::get('privacy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('terms', [PageController::class, 'terms'])->name('terms');
 });
