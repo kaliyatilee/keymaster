@@ -23,7 +23,8 @@ export function CheckoutForm({
 }: {
     plans: Plan[];
     gateways: Gateway[];
-    action: { url: string; method: 'post' };
+    /** A Wayfinder form definition, e.g. checkout.form(). */
+    action: { action: string; method: 'post' };
     currentPlanKey: string;
 }) {
     const paid = plans.filter((p) => !p.free && p.prices.length > 0);

@@ -41,9 +41,10 @@ class TeacherRequestVisibilityTest extends TestCase
         $applicant = User::query()->where('username', 'grace_t')->firstOrFail();
         $this->assertFalse($applicant->hasRole(RoleName::Teacher));
 
+        // As in the real flow: the address is marked verified, then the event fires.
+        $applicant->markEmailAsVerified();
         event(new Verified($applicant));
 
-        $applicant->flushPermissionCache();
         $this->assertTrue($applicant->fresh()->hasRole(RoleName::Teacher));
     }
 

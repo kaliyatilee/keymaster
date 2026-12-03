@@ -142,7 +142,7 @@ class ManageSchoolTeachers
             'password' => Str::password(32),
             'account_type' => AccountType::Self,
             'status' => AccountStatus::Active,
-            'timezone' => $school->owner?->timezone ?? config('keymaster.default_timezone', 'UTC'),
+            'timezone' => $school->owner->timezone ?? config('keymaster.default_timezone', 'UTC'),
         ])->save();
 
         $teacher->profile()->create(['display_name' => $name, 'show_on_leaderboards' => false]);

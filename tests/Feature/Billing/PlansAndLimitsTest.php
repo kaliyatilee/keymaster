@@ -10,8 +10,10 @@ use App\Enums\RoleName;
 use App\Models\ClassMember;
 use App\Models\Classroom;
 use App\Models\Plan;
+use App\Models\School;
 use App\Models\Subscription;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -101,7 +103,7 @@ class PlansAndLimitsTest extends TestCase
         $this->assertSame($first->id, $renewed->id);
         $this->assertTrue($renewed->ends_at->eq($end->addMonthsNoOverflow(3)));
 
-        $school = \App\Models\School::query()->create(['name' => 'X']);
+        $school = School::query()->create(['name' => 'X']);
         $schoolSub = $manager->extend($this->plan('school_standard'), 12, school: $school);
         $this->assertSame($school->id, $schoolSub->school_id);
         $this->assertNull($schoolSub->user_id);
@@ -124,7 +126,7 @@ class PlansAndLimitsTest extends TestCase
 
     public function test_the_database_rejects_a_subscription_with_no_owner()
     {
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         (new Subscription)->forceFill([
             'plan_id' => $this->plan('tutor')->id,

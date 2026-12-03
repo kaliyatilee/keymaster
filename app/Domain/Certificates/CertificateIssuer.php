@@ -6,6 +6,8 @@ use App\Models\Certificate;
 use App\Models\Payment;
 use App\Models\TypingAttempt;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -37,9 +39,9 @@ class CertificateIssuer
     /**
      * Attempts the user can still turn into a certificate.
      *
-     * @return \Illuminate\Database\Eloquent\Collection<int, TypingAttempt>
+     * @return Collection<int, TypingAttempt>
      */
-    public function eligibleAttempts(User $user): \Illuminate\Database\Eloquent\Collection
+    public function eligibleAttempts(User $user): Collection
     {
         return $this->eligibleQuery($user)->orderByDesc('typing_attempts.net_wpm')->limit(10)->get();
     }
@@ -84,9 +86,9 @@ class CertificateIssuer
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Builder<TypingAttempt>
+     * @return Builder<TypingAttempt>
      */
-    private function eligibleQuery(User $user): \Illuminate\Database\Eloquent\Builder
+    private function eligibleQuery(User $user): Builder
     {
         return TypingAttempt::query()
             ->select('typing_attempts.*')

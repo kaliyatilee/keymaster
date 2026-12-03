@@ -70,7 +70,7 @@ class PaymentService
                 'status' => 'paid',
                 'paid_at' => $locked->paid_at ?? now(),
                 'applied_at' => now(),
-                'recorded_by' => $recordedBy?->id ?? $locked->recorded_by,
+                'recorded_by' => $recordedBy->id ?? $locked->recorded_by,
                 'failure_reason' => null,
             ])->save();
 
