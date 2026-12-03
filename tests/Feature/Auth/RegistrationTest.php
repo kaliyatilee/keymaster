@@ -70,6 +70,24 @@ class RegistrationTest extends TestCase
         $this->assertSame(now()->subYears(30)->toDateString(), $user->date_of_birth->toDateString());
     }
 
+    public function test_registration_marks_accounts_verified_when_verification_is_disabled()
+    {
+        config(['keymaster.require_email_verification' => false]);
+        config(['fortify.features' => array_values(array_diff(
+            config('fortify.features'),
+            [Features::emailVerification()],
+        ))]);
+
+        $response = $this->post(route('register.store'), $this->payload());
+
+        $response->assertRedirect(route('dashboard', absolute: false));
+
+        $user = User::query()->where('email', 'test@example.com')->firstOrFail();
+
+        $this->assertNotNull($user->email_verified_at);
+        $this->assertTrue($user->hasVerifiedEmail());
+    }
+
     public function test_date_of_birth_is_encrypted_at_rest()
     {
         $this->post(route('register.store'), $this->payload());

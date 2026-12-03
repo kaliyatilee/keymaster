@@ -47,6 +47,10 @@ class RegisterUser
                 'teacher_requested_at' => $wantsTeacher ? now() : null,
             ]);
 
+            if (! config('keymaster.require_email_verification')) {
+                $user->forceFill(['email_verified_at' => now()])->save();
+            }
+
             $user->profile()->create([
                 'display_name' => $data['name'],
                 'daily_goal_minutes' => (int) config('keymaster.default_daily_goal_minutes', 10),

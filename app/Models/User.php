@@ -207,7 +207,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
      */
     public function hasVerifiedEmail(): bool
     {
-        if ($this->isSchoolManaged()) {
+        if ($this->isSchoolManaged() || ! config('keymaster.require_email_verification')) {
             return true;
         }
 

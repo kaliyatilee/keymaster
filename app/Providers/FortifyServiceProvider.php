@@ -47,6 +47,10 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
         Fortify::createUsersUsing(CreateNewUser::class);
+        Fortify::confirmPasswordsUsing(
+            fn (User $user, ?string $password): bool => $password !== null
+                && Hash::check($password, $user->password),
+        );
     }
 
     /**

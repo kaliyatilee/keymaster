@@ -18,6 +18,8 @@ return [
 
     'minimum_age' => 5,
 
+    'require_email_verification' => (bool) env('KEYMASTER_REQUIRE_EMAIL_VERIFICATION', true),
+
     'consent_link_expires_days' => 14,
 
     /*

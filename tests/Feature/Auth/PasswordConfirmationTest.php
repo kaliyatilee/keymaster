@@ -30,4 +30,27 @@ class PasswordConfirmationTest extends TestCase
 
         $response->assertRedirect(route('login'));
     }
+
+    public function test_password_can_be_confirmed_for_the_authenticated_user()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post(route('password.confirm.store'), [
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect();
+        $this->assertNotNull(session('auth.password_confirmed_at'));
+    }
+
+    public function test_incorrect_password_is_not_confirmed()
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('password.confirm.store'), [
+            'password' => 'incorrect-password',
+        ])->assertSessionHasErrors('password');
+
+        $this->assertNull(session('auth.password_confirmed_at'));
+    }
 }
