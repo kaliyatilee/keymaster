@@ -1,5 +1,11 @@
 # Changelog
 
+## [Teacher request visibility] 2026-12-03
+
+- Admins get an email for each new teacher request (except auto-approved school domains) and a "Teacher requests" menu item with a waiting count.
+- Applicants see a banner while their request is pending, and for 30 days after a decline; they are emailed when it is approved or declined.
+- `users.teacher_request_declined_at` added.
+
 ## [Phase 5 – Classroom] 2026-12-03
 
 ### Added

@@ -9,7 +9,7 @@ use App\Models\User;
  * Builds the sidebar menu on the server from the user's role, so the client
  * never decides what a user may see. Menus follow the product brief.
  *
- * @phpstan-type NavItem array{title: string, href: string, icon: string}
+ * @phpstan-type NavItem array{title: string, href: string, icon: string, badge?: int}
  */
 class NavigationBuilder
 {
@@ -63,6 +63,7 @@ class NavigationBuilder
         return [
             $this->item('Dashboard', 'admin.dashboard', 'layout-grid'),
             $this->item('Users', 'admin.users.index', 'users'),
+            $this->item('Teacher requests', 'admin.teacher-requests.index', 'user-check', $this->pendingTeacherRequests()),
             $this->item('Courses', 'admin.courses', 'book-open'),
             $this->item('Lessons', 'admin.lessons', 'list-checks'),
             $this->item('Classes', 'admin.classes', 'school'),
@@ -73,13 +74,25 @@ class NavigationBuilder
         ];
     }
 
+    /**
+     * Same rule as the Teacher requests page: asked, not yet a teacher.
+     */
+    private function pendingTeacherRequests(): int
+    {
+        return User::query()
+            ->whereNotNull('teacher_requested_at')
+            ->whereDoesntHave('roles', fn ($q) => $q->where('name', RoleName::Teacher->value))
+            ->count();
+    }
+
     /** @return NavItem */
-    private function item(string $title, string $route, string $icon): array
+    private function item(string $title, string $route, string $icon, int $badge = 0): array
     {
         return [
             'title' => $title,
             'href' => route($route, absolute: false),
             'icon' => $icon,
+            ...($badge > 0 ? ['badge' => $badge] : []),
         ];
     }
 }

@@ -18,6 +18,7 @@ export type User = {
     roles: RoleName[];
     is_school_managed: boolean;
     awaiting_teacher_approval: boolean;
+    teacher_request: 'pending' | 'declined' | null;
     created_at: string;
     updated_at: string;
 };

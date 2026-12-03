@@ -26,6 +26,7 @@ export function AppSidebar() {
         title: item.title,
         href: item.href,
         icon: navIcon(item.icon),
+        badge: item.badge,
     }));
 
     const label = auth.user.roles.includes('admin')

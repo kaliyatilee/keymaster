@@ -11,6 +11,8 @@ export type NavItem = {
     href: NonNullable<InertiaLinkProps['href']>;
     icon?: LucideIcon | null;
     isActive?: boolean;
+    /** A count shown beside the item, e.g. requests waiting for review. */
+    badge?: number;
 };
 
 /** A menu entry as built on the server by NavigationBuilder. */
@@ -18,6 +20,7 @@ export type ServerNavItem = {
     title: string;
     href: string;
     icon: string;
+    badge?: number;
 };
 
 export type Paginated<T> = {

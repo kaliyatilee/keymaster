@@ -36,6 +36,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $timezone
  * @property CarbonInterface|null $timezone_changed_at
  * @property CarbonInterface|null $teacher_requested_at
+ * @property CarbonInterface|null $teacher_request_declined_at
  * @property bool $password_change_required
  * @property int|null $school_id
  * @property CarbonInterface|null $last_login_at
@@ -72,6 +73,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         'timezone' => 'UTC',
         'timezone_changed_at' => null,
         'teacher_requested_at' => null,
+        'teacher_request_declined_at' => null,
         'password_change_required' => false,
         'school_id' => null,
         'last_login_at' => null,
@@ -98,6 +100,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'status' => AccountStatus::class,
             'timezone_changed_at' => 'datetime',
             'teacher_requested_at' => 'datetime',
+            'teacher_request_declined_at' => 'datetime',
             'password_change_required' => 'boolean',
             'last_login_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
@@ -190,6 +193,25 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function isAwaitingTeacherApproval(): bool
     {
         return $this->teacher_requested_at !== null && ! $this->hasRole(RoleName::Teacher);
+    }
+
+    /**
+     * 'pending' while an admin hasn't decided, 'declined' for 30 days after
+     * a decline, otherwise null. Shown to the applicant as a banner.
+     */
+    public function teacherRequestStatus(): ?string
+    {
+        if ($this->isAwaitingTeacherApproval()) {
+            return 'pending';
+        }
+
+        if ($this->teacher_request_declined_at !== null
+            && $this->teacher_request_declined_at->gt(now()->subDays(30))
+            && ! $this->hasRole(RoleName::Teacher)) {
+            return 'declined';
+        }
+
+        return null;
     }
 
     /**

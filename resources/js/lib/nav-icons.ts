@@ -13,6 +13,7 @@ import {
     Settings,
     Trophy,
     User,
+    UserCheck,
     Users,
 } from 'lucide-react';
 
@@ -34,6 +35,7 @@ const icons: Record<string, LucideIcon> = {
     settings: Settings,
     trophy: Trophy,
     user: User,
+    'user-check': UserCheck,
     users: Users,
 };
 

@@ -3,6 +3,7 @@
 namespace App\Domain\Identity\Actions;
 
 use App\Domain\Identity\AgeGate;
+use App\Domain\Identity\Notifications\TeacherRequestReceived;
 use App\Enums\AccountStatus;
 use App\Enums\AccountType;
 use App\Enums\RoleName;
@@ -11,6 +12,8 @@ use App\Models\User;
 use App\Models\UserStatistic;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 /**
  * Creates a self-registered account with its profile, statistics row and
@@ -34,7 +37,7 @@ class RegisterUser
         $needsConsent = $this->ageGate->needsParentalConsent($dateOfBirth);
         $wantsTeacher = ! $needsConsent && (bool) ($data['wants_teacher_access'] ?? false);
 
-        return DB::transaction(function () use ($data, $dateOfBirth, $needsConsent, $wantsTeacher) {
+        $user = DB::transaction(function () use ($data, $dateOfBirth, $needsConsent, $wantsTeacher) {
             $user = User::create([
                 'name' => $data['name'],
                 'username' => $data['username'],
@@ -72,5 +75,31 @@ class RegisterUser
 
             return $user;
         });
+
+        if ($wantsTeacher && ! $this->autoApprovedDomain($user->email)) {
+            $this->notifyAdmins($user);
+        }
+
+        return $user;
+    }
+
+    /** Requests from auto-approved school domains need no admin. */
+    private function autoApprovedDomain(?string $email): bool
+    {
+        $domain = Str::lower(Str::after((string) $email, '@'));
+        $allowed = array_map(Str::lower(...), (array) config('keymaster.teacher_auto_approve_domains', []));
+
+        return $domain !== '' && in_array($domain, $allowed, true);
+    }
+
+    private function notifyAdmins(User $applicant): void
+    {
+        $admins = User::query()
+            ->whereHas('roles', fn ($q) => $q->where('name', RoleName::Admin->value))
+            ->where('status', AccountStatus::Active->value)
+            ->whereNotNull('email')
+            ->get();
+
+        Notification::send($admins, new TeacherRequestReceived($applicant));
     }
 }

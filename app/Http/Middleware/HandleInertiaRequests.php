@@ -66,6 +66,7 @@ class HandleInertiaRequests extends Middleware
             'roles' => $user->roles->pluck('name')->values()->all(),
             'is_school_managed' => $user->isSchoolManaged(),
             'awaiting_teacher_approval' => $user->isAwaitingTeacherApproval(),
+            'teacher_request' => $user->teacherRequestStatus(),
             'created_at' => $user->created_at?->toISOString(),
             'updated_at' => $user->updated_at?->toISOString(),
         ];
