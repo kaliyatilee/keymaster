@@ -22,7 +22,7 @@ import { show } from '@/routes/teacher/classes';
 import {
     preview as previewRoute,
     store,
-} from '@/routes/teacher/classes/import';
+} from '@/routes/teacher/classes/upload';
 
 type CheckedRow = {
     line: number;
