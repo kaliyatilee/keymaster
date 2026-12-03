@@ -1,0 +1,17 @@
+{
+    "name": "times going backwards are rejected",
+    "target": "abc",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [500, "c", "b"],
+        [400, "c", "c"]
+    ],
+    "expected": {
+        "error": true
+    }
+}

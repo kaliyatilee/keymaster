@@ -1,0 +1,30 @@
+{
+    "name": "paused time is not counted",
+    "target": "abcd",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": true
+    },
+    "events": [
+        [0, "c", "a"],
+        [500, "c", "b"],
+        [600, "p"],
+        [5600, "r"],
+        [6000, "c", "c"],
+        [6500, "c", "d"]
+    ],
+    "expected": {
+        "charsTyped": 4,
+        "charsCorrect": 4,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 1500,
+        "grossWpm": 32.0,
+        "netWpm": 32.0,
+        "accuracy": 100.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 4
+    }
+}

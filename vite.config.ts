@@ -7,6 +7,9 @@ import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+// Unit tests exercise plain TypeScript modules; they must not need PHP.
+const isTest = process.env.VITEST === 'true';
+
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
@@ -24,10 +27,18 @@ export default defineConfig({
             presets: [reactCompilerPreset()],
         }),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
+        ...(isTest
+            ? []
+            : [
+                  wayfinder({
+                      formVariants: true,
+                  }),
+              ]),
     ]),
+    test: {
+        include: ['resources/js/**/*.test.ts', 'resources/js/**/*.test.tsx'],
+        environment: 'node',
+    },
     server: {
         watch: {
             ignored: [

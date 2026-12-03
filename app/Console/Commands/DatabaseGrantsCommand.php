@@ -52,6 +52,7 @@ class DatabaseGrantsCommand extends Command
             appendOnly: $config['append_only_tables'],
             excluded: $config['excluded_tables'],
             quote: fn (string $value) => DB::connection()->getPdo()->quote($value),
+            insertDelete: $config['insert_delete_tables'] ?? [],
         );
 
         if ($this->option('print')) {

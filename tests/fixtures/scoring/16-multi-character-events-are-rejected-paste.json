@@ -1,0 +1,16 @@
+{
+    "name": "multi-character events are rejected (paste)",
+    "target": "abcdef",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [100, "c", "bcdef"]
+    ],
+    "expected": {
+        "error": true
+    }
+}

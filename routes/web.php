@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\ParentalConsentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Public\PageController;
+use App\Http\Controllers\Typing\CourseController;
+use App\Http\Controllers\Typing\TypingTestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,12 +17,14 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::name('pages.')->group(function () {
     Route::get('about', [PageController::class, 'about'])->name('about');
-    Route::get('courses', [PageController::class, 'courses'])->name('courses');
-    Route::get('typing-test', [PageController::class, 'typingTest'])->name('typing-test');
+    Route::get('courses', [CourseController::class, 'index'])->name('courses');
+    Route::get('typing-test', TypingTestController::class)->name('typing-test');
     Route::get('leaderboard', [PageController::class, 'leaderboard'])->name('leaderboard');
     Route::get('privacy', [PageController::class, 'privacy'])->name('privacy');
     Route::get('terms', [PageController::class, 'terms'])->name('terms');
 });
+
+Route::get('courses/{course}', [CourseController::class, 'show'])->name('courses.show');
 
 /*
 |--------------------------------------------------------------------------

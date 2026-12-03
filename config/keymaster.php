@@ -54,9 +54,13 @@ return [
         'append_only_tables' => [
             'xp_transactions',
             'typing_attempts',
-            'typing_attempt_logs',
             'attempt_moderations',
             'audit_logs',
+        ],
+
+        // Rows may be removed for data retention but never changed.
+        'insert_delete_tables' => [
+            'typing_attempt_logs',
         ],
 
         // Framework tables the runtime account never needs.

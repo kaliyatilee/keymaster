@@ -8,7 +8,8 @@ Status key: ✅ built · 🟡 partial · ⏳ planned (phase)
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | Landing page: hero, value proposition, Start Practising CTA, How It Works, courses, features, statistics showcase ("What we measure"), leaderboard preview ("Fair leaderboards" rules), classroom features, FAQ, footer | ✅                                                     |
 | About, Privacy Policy, Terms pages                                                                                                                                                                                      | ✅ (legal pages marked as drafts pending legal review) |
-| Courses, Typing Test, Leaderboard public pages                                                                                                                                                                          | 🟡 placeholder pages; content in Phase 3–4             |
+| Courses and Typing Test public pages                                                                                                                                                                                    | ✅                                                     |
+| Leaderboard public page                                                                                                                                                                                                 | ⏳ Phase 4                                             |
 | Login, Registration                                                                                                                                                                                                     | ✅                                                     |
 | SEO: server-rendered titles and meta descriptions                                                                                                                                                                       | 🟡 meta tags done; Inertia SSR enabled at deployment   |
 
@@ -36,6 +37,32 @@ Status key: ✅ built · 🟡 partial · ⏳ planned (phase)
 | Role-based navigation built on the server, exactly as in the brief    | ✅     |
 | Guests limited to public pages                                        | ✅     |
 
-## D–M. Typing engine, courses, gamification, challenges, leaderboards, profiles, classrooms, notifications, admin portal, monetisation
+## D. Typing engine
 
-Planned for Phases 3–7 as described in the Phase 1 proposal. Database tables for Phase 3 (content, typing sessions/attempts, XP ledger, levels, statistics, audit log) already exist.
+| Requirement                                                                                               | Status                                     |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Practice modes: home, top and bottom row, words, sentences, paragraphs, numbers, punctuation, custom text | ✅                                         |
+| Individual keys / finger placement                                                                        | 🟡 taught in Keyboard Fundamentals lessons |
+| Target text, cursor, correct/incorrect/remaining highlighting, progress, timer, WPM, accuracy, restart    | ✅                                         |
+| Physical keyboard capture, phone keyboards, paste blocked                                                 | ✅                                         |
+| Configurable backspace rules (allowed, blocked, errors only)                                              | ✅                                         |
+| Punctuation and capitals compared exactly                                                                 | ✅                                         |
+| Focus handling (pause on blur where allowed, overlay to resume)                                           | ✅                                         |
+| Pause and restart                                                                                         | ✅                                         |
+| No request per keystroke                                                                                  | ✅ one request to start, one to submit     |
+| Engine independent of React, with TypeScript interfaces                                                   | ✅                                         |
+| Scoring on elapsed time; zero-duration and incomplete attempts handled                                    | ✅ see `docs/SCORING.md`                   |
+| Server-side validation before storing; numbers sent by the browser ignored                                | ✅                                         |
+
+## E. Courses and lessons
+
+| Requirement                                                                                                           | Status                   |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| Four starter courses with multiple lessons                                                                            | ✅ 4 courses × 6 lessons |
+| Lesson fields: title, description, difficulty, instructions, text, duration, passing accuracy, target WPM, XP, status | ✅                       |
+| Reusable lesson player; completion and progress tracking                                                              | ✅                       |
+| Admin management of content                                                                                           | ⏳ Phase 6               |
+
+## F–M. Gamification, challenges, leaderboards, profiles, classrooms, notifications, admin portal, monetisation
+
+Planned for Phases 4–7.

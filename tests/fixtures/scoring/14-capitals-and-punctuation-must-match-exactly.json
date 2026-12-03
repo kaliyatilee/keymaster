@@ -1,0 +1,31 @@
+{
+    "name": "capitals and punctuation must match exactly",
+    "target": "Hi, Bo.",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "h"],
+        [500, "c", "i"],
+        [1000, "c", ","],
+        [1500, "c", " "],
+        [2000, "c", "B"],
+        [2500, "c", "o"],
+        [3000, "c", ","]
+    ],
+    "expected": {
+        "charsTyped": 7,
+        "charsCorrect": 5,
+        "charsIncorrect": 2,
+        "corrections": 0,
+        "elapsedMs": 3000,
+        "grossWpm": 28.0,
+        "netWpm": 20.0,
+        "accuracy": 71.43,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 7
+    }
+}

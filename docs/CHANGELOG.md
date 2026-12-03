@@ -1,5 +1,27 @@
 # Changelog
 
+## [Phase 3 – Core typing experience] 2026-12-03
+
+### Added
+
+- Typing engine (TypeScript) with live WPM, accuracy, timer, progress and correct/incorrect highlighting; physical and phone keyboard support.
+- Server-side replay of keystroke logs with identical scoring, shared fixtures and an anti-cheat validator.
+- Typing sessions that store the exact served text; submissions are single-use and locked.
+- Practice hub (8 drills + custom text), timed tests, public guest typing test.
+- Four courses / 24 lessons and 12 test passages; lesson player with pass rules and progress.
+- Results screen, attempt history, dashboard with recommended lesson, daily goal and recent practice.
+- `docs/SCORING.md`.
+
+### Changed
+
+- `typing_sessions` stores `content_body` and `mode`; `practice` context added.
+- `typing_attempt_logs` grant is now SELECT/INSERT/DELETE (for retention) instead of append-only.
+- Vitest runs without PHP (Wayfinder plugin disabled under test); `npm test` added.
+
+## [Phase 2 fixes] 2026-11-17
+
+- MEDIUMBLOB column created via raw ALTER; PHPStan, Pint and formatting fixes.
+
 ## [Phase 2 – Foundation] 2026-11-17
 
 ### Added

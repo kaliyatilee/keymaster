@@ -1,0 +1,29 @@
+{
+    "name": "line breaks are characters",
+    "target": "ab\ncd",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [400, "c", "b"],
+        [800, "c", "\n"],
+        [1200, "c", "c"],
+        [1600, "c", "d"]
+    ],
+    "expected": {
+        "charsTyped": 5,
+        "charsCorrect": 5,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 1600,
+        "grossWpm": 37.5,
+        "netWpm": 37.5,
+        "accuracy": 100.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 5
+    }
+}

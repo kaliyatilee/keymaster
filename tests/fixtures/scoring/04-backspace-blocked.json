@@ -1,0 +1,29 @@
+{
+    "name": "backspace blocked",
+    "target": "abc",
+    "rules": {
+        "backspace": "blocked",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [400, "c", "x"],
+        [800, "b"],
+        [1200, "c", "b"],
+        [1600, "c", "c"]
+    ],
+    "expected": {
+        "charsTyped": 3,
+        "charsCorrect": 1,
+        "charsIncorrect": 2,
+        "corrections": 0,
+        "elapsedMs": 1200,
+        "grossWpm": 30.0,
+        "netWpm": 10.0,
+        "accuracy": 33.33,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 3
+    }
+}

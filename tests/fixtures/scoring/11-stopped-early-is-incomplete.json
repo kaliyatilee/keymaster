@@ -1,0 +1,30 @@
+{
+    "name": "stopped early is incomplete",
+    "target": "hello world",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "h"],
+        [200, "c", "e"],
+        [400, "c", "l"],
+        [600, "c", "l"],
+        [800, "c", "o"],
+        [1200, "e"]
+    ],
+    "expected": {
+        "charsTyped": 5,
+        "charsCorrect": 5,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 1200,
+        "grossWpm": 50.0,
+        "netWpm": 50.0,
+        "accuracy": 100.0,
+        "completed": false,
+        "endReason": "stopped",
+        "cursor": 5
+    }
+}

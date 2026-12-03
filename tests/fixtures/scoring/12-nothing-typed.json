@@ -1,0 +1,23 @@
+{
+    "name": "nothing typed",
+    "target": "abc",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [[0, "e"]],
+    "expected": {
+        "charsTyped": 0,
+        "charsCorrect": 0,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 0,
+        "grossWpm": 0.0,
+        "netWpm": 0.0,
+        "accuracy": null,
+        "completed": false,
+        "endReason": "stopped",
+        "cursor": 0
+    }
+}

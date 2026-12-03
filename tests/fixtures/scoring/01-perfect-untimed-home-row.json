@@ -1,0 +1,33 @@
+{
+    "name": "perfect untimed home row",
+    "target": "asdf jkl;",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [250, "c", "s"],
+        [500, "c", "d"],
+        [750, "c", "f"],
+        [1000, "c", " "],
+        [1250, "c", "j"],
+        [1500, "c", "k"],
+        [1750, "c", "l"],
+        [2000, "c", ";"]
+    ],
+    "expected": {
+        "charsTyped": 9,
+        "charsCorrect": 9,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 2000,
+        "grossWpm": 54.0,
+        "netWpm": 54.0,
+        "accuracy": 100.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 9
+    }
+}

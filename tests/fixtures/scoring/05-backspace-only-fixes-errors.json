@@ -1,0 +1,30 @@
+{
+    "name": "backspace only fixes errors",
+    "target": "abc",
+    "rules": {
+        "backspace": "errors_only",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [200, "b"],
+        [400, "c", "x"],
+        [600, "b"],
+        [800, "c", "b"],
+        [1000, "c", "c"]
+    ],
+    "expected": {
+        "charsTyped": 4,
+        "charsCorrect": 3,
+        "charsIncorrect": 1,
+        "corrections": 1,
+        "elapsedMs": 1000,
+        "grossWpm": 48.0,
+        "netWpm": 36.0,
+        "accuracy": 75.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 3
+    }
+}

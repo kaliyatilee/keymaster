@@ -17,11 +17,14 @@ class DatabaseGrantPlanner
 
     public const APPEND_ONLY = 'SELECT, INSERT';
 
+    public const INSERT_DELETE = 'SELECT, INSERT, DELETE';
+
     /**
      * @param  list<string>  $tables
      * @param  list<string>  $appendOnly
      * @param  list<string>  $excluded
      * @param  Closure(string): string  $quote
+     * @param  list<string>  $insertDelete
      * @return list<string>
      */
     public function plan(
@@ -33,6 +36,7 @@ class DatabaseGrantPlanner
         array $appendOnly,
         array $excluded,
         Closure $quote,
+        array $insertDelete = [],
     ): array {
         $this->assertIdentifier($database);
         $this->assertAccountPart($username);
@@ -56,7 +60,11 @@ class DatabaseGrantPlanner
             }
 
             $this->assertIdentifier($table);
-            $rights = in_array($table, $appendOnly, true) ? self::APPEND_ONLY : self::FULL;
+            $rights = match (true) {
+                in_array($table, $appendOnly, true) => self::APPEND_ONLY,
+                in_array($table, $insertDelete, true) => self::INSERT_DELETE,
+                default => self::FULL,
+            };
             $statements[] = "GRANT {$rights} ON `{$database}`.`{$table}` TO {$account}";
         }
 

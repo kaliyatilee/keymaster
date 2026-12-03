@@ -1,0 +1,29 @@
+{
+    "name": "corrected error still lowers accuracy",
+    "target": "abc",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [400, "c", "x"],
+        [800, "b"],
+        [1200, "c", "b"],
+        [1600, "c", "c"]
+    ],
+    "expected": {
+        "charsTyped": 4,
+        "charsCorrect": 3,
+        "charsIncorrect": 1,
+        "corrections": 1,
+        "elapsedMs": 1600,
+        "grossWpm": 30.0,
+        "netWpm": 22.5,
+        "accuracy": 75.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 3
+    }
+}

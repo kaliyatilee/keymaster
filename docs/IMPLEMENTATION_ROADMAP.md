@@ -4,7 +4,7 @@
 | ----- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17                              |
 | 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | 🟡 Code complete; CI is the final check (see below) |
-| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ⏳ Next                                             |
+| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | 🟡 Code complete; awaiting CI                       |
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ⏳                                                  |
 | 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                                                  |
 | 6     | Admin portal                                                                                          | ⏳                                                  |
@@ -33,8 +33,28 @@
 - [ ] Commit the CI-resolved `composer.lock`
 - [ ] Legal review of Privacy Policy and Terms (before public launch)
 
+## Phase 3 checklist
+
+- [x] Typing engine in plain TypeScript (state machine, backspace modes, pause, time limit, stop, restart)
+- [x] Input capture for physical and phone keyboards (Android composition); paste rejected; smart punctuation mapped
+- [x] Scoring with integer rounding, documented in `docs/SCORING.md`
+- [x] PHP log replayer identical to the TypeScript engine (17 shared fixtures; 2,000-log fuzz test with 0 differences)
+- [x] Attempt validator: forged timing and malformed logs rejected; scripted typing flagged
+- [x] Server-issued typing sessions storing the exact text; single use with a row lock; expiry
+- [x] Practice modes: home row, top row, bottom row, words, sentences, paragraphs, numbers, punctuation, custom text
+- [x] Timed tests (15 s, 30 s, 1 min, 2 min) and a public guest typing test (not saved)
+- [x] Four courses, 24 lessons, versioned lesson text, 12 test passages (original content)
+- [x] Lesson player with pass rules; lesson progress and lessons-completed count
+- [x] Server-verified results screen, keys to practise, personal best, next lesson
+- [x] Attempt history; dashboard with recommended lesson, today's goal, recent practice and live statistics
+- [x] Scheduled pruning of unused sessions and 90-day keystroke logs
+- [x] Vitest (35 tests) and PHPUnit tests for sessions, submissions, forgery, progress and pages
+- [ ] CI green on GitHub
+
 ## Known gaps carried forward
 
-- Courses / Typing Test / Leaderboard public pages are placeholders until Phases 3–4.
+- Leaderboard public page is a placeholder until Phase 4.
+- "Individual keys" and "finger placement" are taught inside lessons, not yet separate free-practice modes.
+- Playwright end-to-end tests start in Phase 8 (the engine is covered by Vitest).
 - Dashboard streak is fixed at 0 until Phase 4.
 - Inertia SSR build is not yet wired into deployment.

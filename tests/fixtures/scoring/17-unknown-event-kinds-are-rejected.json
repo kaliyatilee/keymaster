@@ -1,0 +1,16 @@
+{
+    "name": "unknown event kinds are rejected",
+    "target": "abc",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [100, "z"]
+    ],
+    "expected": {
+        "error": true
+    }
+}

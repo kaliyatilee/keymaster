@@ -11,7 +11,8 @@ import {
 import { StatCard } from '@/components/dashboard/stat-card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { dashboard, practice } from '@/routes';
+import { formatTime } from '@/features/typing/ui/stats-bar';
+import { dashboard, history, practice } from '@/routes';
 
 type Props = {
     stats: {
@@ -27,7 +28,22 @@ type Props = {
         practice_minutes: number;
     };
     dailyGoalMinutes: number;
+    todayMinutes: number;
     streak: number;
+    recentAttempts: {
+        id: number;
+        label: string;
+        netWpm: number;
+        accuracy: number | null;
+        elapsedMs: number;
+        createdAt: string;
+    }[];
+    nextLesson: {
+        title: string;
+        course: string;
+        url: string;
+        estimatedMinutes: number;
+    } | null;
 };
 
 function greeting(): string {
@@ -40,7 +56,14 @@ function greeting(): string {
     return hour < 18 ? 'Good afternoon' : 'Good evening';
 }
 
-export default function Dashboard({ stats, dailyGoalMinutes, streak }: Props) {
+export default function Dashboard({
+    stats,
+    dailyGoalMinutes,
+    todayMinutes,
+    streak,
+    recentAttempts,
+    nextLesson,
+}: Props) {
     const { auth } = usePage().props;
     const hasPractised = stats.attempts > 0;
 
@@ -139,14 +162,99 @@ export default function Dashboard({ stats, dailyGoalMinutes, streak }: Props) {
                             />
                             Recommended next
                         </h2>
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            Lessons, typing tests and your practice history
-                            arrive in the next release. Your daily goal is{' '}
-                            {dailyGoalMinutes} minutes.
+                        {nextLesson ? (
+                            <>
+                                <p className="mt-2 text-lg font-medium">
+                                    {nextLesson.title}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {nextLesson.course} · about{' '}
+                                    {nextLesson.estimatedMinutes} minutes
+                                </p>
+                                <Button asChild className="mt-4">
+                                    <Link href={nextLesson.url}>
+                                        Start lesson
+                                    </Link>
+                                </Button>
+                            </>
+                        ) : (
+                            <>
+                                <p className="mt-2 text-sm text-muted-foreground">
+                                    You have passed every lesson. Keep your
+                                    skills sharp with timed tests and drills.
+                                </p>
+                                <Button asChild className="mt-4">
+                                    <Link href={practice()}>
+                                        Go to practice
+                                    </Link>
+                                </Button>
+                            </>
+                        )}
+                    </div>
+                    <div className="rounded-2xl border border-border bg-card p-6">
+                        <h2 className="flex items-center gap-2 font-semibold">
+                            <Target
+                                className="size-5 text-success"
+                                aria-hidden="true"
+                            />
+                            Today's goal
+                        </h2>
+                        <p className="mt-2 text-3xl font-semibold tabular-nums">
+                            {Math.min(todayMinutes, dailyGoalMinutes)} /{' '}
+                            {dailyGoalMinutes} min
                         </p>
-                        <Button asChild className="mt-4">
-                            <Link href={practice()}>Go to practice</Link>
-                        </Button>
+                        <Progress
+                            className="mt-3"
+                            barClassName="bg-success"
+                            value={Math.min(todayMinutes, dailyGoalMinutes)}
+                            max={dailyGoalMinutes}
+                            label="Daily practice goal"
+                        />
+                        <p className="mt-2 text-xs text-muted-foreground">
+                            {todayMinutes >= dailyGoalMinutes
+                                ? 'Goal reached. Great work!'
+                                : 'Counts minutes of typing today in your time zone.'}
+                        </p>
+                    </div>
+                </section>
+
+                <section className="grid gap-4 lg:grid-cols-3">
+                    <div className="rounded-2xl border border-border bg-card lg:col-span-2">
+                        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+                            <h2 className="font-semibold">Recent practice</h2>
+                            <Link
+                                href={history()}
+                                className="text-sm font-medium text-primary hover:underline"
+                            >
+                                See all
+                            </Link>
+                        </div>
+                        {recentAttempts.length === 0 ? (
+                            <p className="px-6 py-8 text-sm text-muted-foreground">
+                                Your results will appear here after your first
+                                session.
+                            </p>
+                        ) : (
+                            <ul className="divide-y divide-border">
+                                {recentAttempts.map((attempt) => (
+                                    <li
+                                        key={attempt.id}
+                                        className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 text-sm"
+                                    >
+                                        <span className="font-medium">
+                                            {attempt.label}
+                                        </span>
+                                        <span className="text-muted-foreground tabular-nums">
+                                            {attempt.netWpm} WPM ·{' '}
+                                            {attempt.accuracy === null
+                                                ? '—'
+                                                : `${attempt.accuracy}%`}{' '}
+                                            · {formatTime(attempt.elapsedMs)}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                     <div className="rounded-2xl border border-border bg-card p-6">
                         <h2 className="flex items-center gap-2 font-semibold">
@@ -158,8 +266,7 @@ export default function Dashboard({ stats, dailyGoalMinutes, streak }: Props) {
                         </h2>
                         <p className="mt-2 text-sm text-muted-foreground">
                             Badges such as First Lesson, First 20 WPM and
-                            Seven-Day Streak will appear here once you start
-                            practising.
+                            Seven-Day Streak arrive in the next release.
                         </p>
                     </div>
                 </section>

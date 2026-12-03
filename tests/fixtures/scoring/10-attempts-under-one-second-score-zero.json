@@ -1,0 +1,26 @@
+{
+    "name": "attempts under one second score zero",
+    "target": "abc",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [400, "e"]
+    ],
+    "expected": {
+        "charsTyped": 1,
+        "charsCorrect": 1,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 400,
+        "grossWpm": 0.0,
+        "netWpm": 0.0,
+        "accuracy": 100.0,
+        "completed": false,
+        "endReason": "stopped",
+        "cursor": 1
+    }
+}

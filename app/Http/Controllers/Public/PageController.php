@@ -31,16 +31,6 @@ class PageController extends Controller
         return Inertia::render('public/terms');
     }
 
-    public function courses(): Response
-    {
-        return $this->upcoming('Typing courses', 3, 'Keyboard Fundamentals, Beginner, Intermediate and Advanced courses, each with step-by-step lessons.');
-    }
-
-    public function typingTest(): Response
-    {
-        return $this->upcoming('Typing test', 3, 'A free typing speed test with live words per minute and accuracy. Sign up to save your results.');
-    }
-
     public function leaderboard(): Response
     {
         return $this->upcoming('Leaderboard', 4, 'Daily, weekly, monthly and all-time rankings built only from verified typing results.');

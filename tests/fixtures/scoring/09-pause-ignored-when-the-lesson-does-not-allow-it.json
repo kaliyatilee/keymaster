@@ -1,0 +1,30 @@
+{
+    "name": "pause ignored when the lesson does not allow it",
+    "target": "abcd",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": null,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [500, "c", "b"],
+        [600, "p"],
+        [5600, "r"],
+        [6000, "c", "c"],
+        [6500, "c", "d"]
+    ],
+    "expected": {
+        "charsTyped": 4,
+        "charsCorrect": 4,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 6500,
+        "grossWpm": 7.38,
+        "netWpm": 7.38,
+        "accuracy": 100.0,
+        "completed": true,
+        "endReason": "finished",
+        "cursor": 4
+    }
+}

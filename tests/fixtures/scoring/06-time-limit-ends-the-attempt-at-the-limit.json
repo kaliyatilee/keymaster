@@ -1,0 +1,29 @@
+{
+    "name": "time limit ends the attempt at the limit",
+    "target": "aaaaaaaaaa",
+    "rules": {
+        "backspace": "allowed",
+        "timeLimitMs": 1500,
+        "allowPause": false
+    },
+    "events": [
+        [0, "c", "a"],
+        [500, "c", "a"],
+        [1000, "c", "a"],
+        [1600, "c", "a"],
+        [1700, "c", "a"]
+    ],
+    "expected": {
+        "charsTyped": 3,
+        "charsCorrect": 3,
+        "charsIncorrect": 0,
+        "corrections": 0,
+        "elapsedMs": 1500,
+        "grossWpm": 24.0,
+        "netWpm": 24.0,
+        "accuracy": 100.0,
+        "completed": true,
+        "endReason": "time",
+        "cursor": 3
+    }
+}

@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\Domain\Identity\Listeners\AutoApproveTeacherByDomain;
 use App\Domain\Identity\Listeners\RecordLastLogin;
+use App\Domain\Typing\Events\TypingAttemptRecorded;
+use App\Domain\Typing\Listeners\UpdateLessonProgress;
+use App\Domain\Typing\Listeners\UpdateUserStatistics;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Login;
@@ -52,6 +55,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::listen(Login::class, RecordLastLogin::class);
         Event::listen(Verified::class, AutoApproveTeacherByDomain::class);
+        Event::listen(TypingAttemptRecorded::class, UpdateLessonProgress::class);
+        Event::listen(TypingAttemptRecorded::class, UpdateUserStatistics::class);
     }
 
     /**
