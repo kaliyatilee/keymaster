@@ -35,6 +35,17 @@ class SubmitAttemptTest extends TypingTestCase
         $this->assertNotNull(TypingSession::query()->find($session['id'])->consumed_at);
     }
 
+    public function test_spaces_and_line_breaks_in_logs_reach_the_server_intact()
+    {
+        $user = User::factory()->create();
+        $session = $this->startTyping($user, ['type' => 'custom', 'text' => "Line one has spaces.\nLine two follows here."]);
+
+        $this->submit($user, $session['id'], $this->typeLog($session['text']))
+            ->assertOk()
+            ->assertJsonPath('attempt.charsIncorrect', 0)
+            ->assertJsonPath('attempt.accuracy', 100);
+    }
+
     public function test_statistics_update_after_a_completed_valid_attempt()
     {
         $user = User::factory()->create();

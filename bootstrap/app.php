@@ -23,6 +23,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
+        // Keystroke logs contain spaces and line breaks as typed characters.
+        // Trimming would turn " " into null and break every genuine log.
+        $isKeystrokeLog = fn (Request $request) => $request->is('typing-sessions/*/attempt');
+        $middleware->trimStrings(except: [$isKeystrokeLog]);
+        $middleware->convertEmptyStringsToNull(except: [$isKeystrokeLog]);
+
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,

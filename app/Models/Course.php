@@ -47,6 +47,6 @@ class Course extends Model
      */
     public function scopePublished(Builder $query): void
     {
-        $query->where('status', 'published')->orderBy('sort_order');
+        $query->where($query->qualifyColumn('status'), 'published')->orderBy($query->qualifyColumn('sort_order'));
     }
 }

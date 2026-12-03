@@ -83,7 +83,7 @@ class Lesson extends Model
      */
     public function scopePublished(Builder $query): void
     {
-        $query->where('status', 'published');
+        $query->where($query->qualifyColumn('status'), 'published');
     }
 
     public function typingRules(): TypingRules
