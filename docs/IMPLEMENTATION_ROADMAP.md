@@ -1,15 +1,15 @@
 # Implementation Roadmap and Checklist
 
-| Phase | Scope                                                                                                 | Status                                              |
-| ----- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17                              |
-| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | 🟡 Code complete; CI is the final check (see below) |
-| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | 🟡 Code complete; awaiting CI                       |
-| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ⏳                                                  |
-| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                                                  |
-| 6     | Admin portal                                                                                          | ⏳                                                  |
-| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                                                  |
-| 8     | QA, accessibility, performance, deployment                                                            | ⏳                                                  |
+| Phase | Scope                                                                                                 | Status                 |
+| ----- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
+| 1     | Discovery and architecture proposal                                                                   | ✅ Approved 2026-11-17 |
+| 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete            |
+| 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
+| 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ⏳                     |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ⏳                     |
+| 6     | Admin portal                                                                                          | ⏳                     |
+| 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
+| 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
 
 ## Phase 2 checklist
 
@@ -29,7 +29,7 @@
 - [x] Student, teacher and admin dashboards; admin user list; placeholder pages for later phases
 - [x] Feature tests for registration, consent, login, roles, navigation, teacher approval, profile, grants, constraints
 - [x] CI with MySQL 8.4: Pint, PHPStan, lint, TypeScript, migrate/rollback, tests
-- [ ] CI green on GitHub (could not install PHP packages in the build environment; CI is the first full run)
+- [x] CI green on GitHub (146 PHP tests, PHPStan level 7, Pint, lint, TypeScript)
 - [ ] Commit the CI-resolved `composer.lock`
 - [ ] Legal review of Privacy Policy and Terms (before public launch)
 
@@ -49,7 +49,7 @@
 - [x] Attempt history; dashboard with recommended lesson, today's goal, recent practice and live statistics
 - [x] Scheduled pruning of unused sessions and 90-day keystroke logs
 - [x] Vitest (35 tests) and PHPUnit tests for sessions, submissions, forgery, progress and pages
-- [ ] CI green on GitHub
+- [x] CI green on GitHub
 
 ## Known gaps carried forward
 
