@@ -6,7 +6,7 @@
 | 2     | Foundation: setup, design system, routing, auth, profiles, roles, navigation, migrations, DB security | ✅ Complete            |
 | 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
-| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | 🔄 In CI               |
+| 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ✅ Complete            |
 | 6     | Admin portal                                                                                          | ⏳                     |
 | 7     | Monetisation (AdSense, consent, plans)                                                                | ⏳                     |
 | 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
@@ -78,7 +78,7 @@
 - [x] Weekly class leaderboard (members only)
 - [x] Teacher dashboard with real data; student My Classes pages
 - [x] Feature tests for access control, joining, managed accounts, assignments, competitions, analytics, CSV and the class board
-- [ ] CI green on GitHub
+- [x] CI green on GitHub (214 PHP tests)
 - [ ] Live real-time races (Laravel Reverb WebSockets) — needs a WebSocket server; deferred
 - [ ] PDF reports — deferred (CSV covers the data)
 - [ ] Co-teacher invitations UI (the data model and policies already support co-teachers)
