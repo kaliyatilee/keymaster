@@ -83,10 +83,10 @@ class ClassImportController extends Controller
         /** @var list<array{line: int|string, name: string|null, username?: string|null}> $rows */
         $rows = $data['rows'];
 
-        return array_values(array_map(fn (array $row) => [
+        return array_map(fn (array $row) => [
             'line' => (int) $row['line'],
             'name' => (string) ($row['name'] ?? ''),
             'username' => isset($row['username']) ? (string) $row['username'] : null,
-        ], $rows));
+        ], $rows);
     }
 }
